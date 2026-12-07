@@ -291,6 +291,12 @@ footer {
 
 .order-form select {width:100%;padding:12px;border:1px solid #ddd7ca;border-radius:6px;background:#fff;font:15px 'Hind Siliguri',sans-serif;color:var(--text);}
 #clear-cart {margin:0 0 10px;}
+.menu-tools {max-width:760px;margin:0 auto 24px;display:grid;gap:12px;}
+.menu-search {width:100%;padding:13px 15px;border:1px solid #ddd7ca;border-radius:7px;font:15px 'Hind Siliguri',sans-serif;background:#fff;}
+.category-filters {display:flex;justify-content:center;gap:9px;flex-wrap:wrap;}
+.category-filter {border:1px solid #d8d2c4;background:#fffdf8;color:var(--green);padding:8px 15px;border-radius:20px;font:600 14px 'Hind Siliguri',sans-serif;cursor:pointer;}
+.category-filter.active,.category-filter:hover {background:var(--green);color:#fff;border-color:var(--green);}
+.no-menu-results {text-align:center;color:#777;padding:20px;grid-column:1/-1;}
 </style>
 </head>
 
@@ -340,9 +346,18 @@ footer {
     <p>স্বাদে ও মানে সেরা খাবারের আয়োজন</p>
   </div>
 
-  <div class="menu-grid">
+  <div class="menu-tools">
+    <input class="menu-search" id="menu-search" type="search" placeholder="খাবারের নাম লিখে খুঁজুন..." aria-label="Search menu">
+    <div class="category-filters" aria-label="Menu categories">
+      <button class="category-filter active" type="button" data-filter="all">সব খাবার</button>
+      <button class="category-filter" type="button" data-filter="biryani">বিরিয়ানি</button>
+      <button class="category-filter" type="button" data-filter="grill">গ্রিল</button>
+      <button class="category-filter" type="button" data-filter="special">অন্যান্য</button>
+    </div>
+  </div>
+  <div class="menu-grid" id="menu-grid">
 
-    <div class="food-card">
+    <div class="food-card" data-category="biryani" data-search="special biryani বিরিয়ানি">
       <img src="https://images.deliveryhero.io/image/fd-bd/LH/h8t7-listing.jpg" alt="Biryani">
       <div class="food-info">
         <h3>Special Biryani</h3>
@@ -351,7 +366,7 @@ footer {
       </div>
     </div>
 
-    <div class="food-card">
+    <div class="food-card" data-category="grill" data-search="grilled chicken grill চিকেন">
       <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700" alt="Grilled food">
       <div class="food-info">
         <h3>Grilled Chicken</h3>
@@ -360,7 +375,7 @@ footer {
       </div>
     </div>
 
-    <div class="food-card">
+    <div class="food-card" data-category="special" data-search="fresh special fresh সতেজ">
       <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Food">
       <div class="food-info">
         <h3>Fresh Special</h3>
@@ -370,6 +385,7 @@ footer {
     </div>
 
   </div>
+  <p class="no-menu-results" id="no-menu-results" hidden>কোনো খাবার পাওয়া যায়নি।</p>
 
 </section>
 
@@ -488,7 +504,7 @@ footer {
     });
   }
 
-  document.querySelectorAll('.add-btn').forEach(button => {
+  document.querySelectorAll('.add-btn[data-name]').forEach(button => {
     button.addEventListener('click', () => {
       const name = button.dataset.name;
       cart[name] = (cart[name] || 0) + 1;
@@ -496,6 +512,30 @@ footer {
       status.textContent = name + ' Cart-এ যোগ হয়েছে।';
     });
   });
+
+  const searchInput = document.getElementById('menu-search');
+  const menuCards = [...document.querySelectorAll('.food-card')];
+  const filterButtons = [...document.querySelectorAll('.category-filter')];
+  const noMenuResults = document.getElementById('no-menu-results');
+  let activeCategory = 'all';
+  function filterMenu() {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
+    menuCards.forEach(card => {
+      const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const matchesSearch = (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase().includes(query);
+      const visible = matchesCategory && matchesSearch;
+      card.hidden = !visible;
+      if (visible) visibleCount++;
+    });
+    noMenuResults.hidden = visibleCount > 0;
+  }
+  searchInput.addEventListener('input', filterMenu);
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    activeCategory = button.dataset.filter;
+    filterButtons.forEach(item => item.classList.toggle('active', item === button));
+    filterMenu();
+  }));
 
   document.getElementById('clear-cart').addEventListener('click', () => {
     cart = {};
