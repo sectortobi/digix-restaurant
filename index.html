@@ -389,15 +389,14 @@ footer {
       <input id="customer-name" type="text" placeholder="আপনার নাম" autocomplete="name" required>
       <input id="customer-phone" type="tel" placeholder="মোবাইল নম্বর" autocomplete="tel" required>
       <select id="order-type" required>
-        <option value="Delivery">Home Delivery</option>
         <option value="Takeaway">Takeaway / নিজে নিয়ে যাব</option>
         <option value="Dine-in">Dine-in / রেস্টুরেন্টে খাব</option>
       </select>
       <input id="table-number" type="text" placeholder="Table number (শুধু Dine-in হলে)">
-      <textarea id="customer-address" placeholder="ডেলিভারি ঠিকানা / বিশেষ নির্দেশনা"></textarea>
+      <textarea id="customer-address" placeholder="বিশেষ নির্দেশনা (ঐচ্ছিক)"></textarea>
       <button class="button" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
     </form>
-    <p class="order-note">অর্ডার পাঠানোর পর WhatsApp খুলবে। সেখানে রেস্টুরেন্টের সঠিক WhatsApp চ্যাট নির্বাচন করে মেসেজটি Send করবেন।</p>
+    <p class="order-note">শাহ আমানত রেস্টুরেন্টে Home Delivery নেই। Takeaway অথবা Dine-in অর্ডার WhatsApp-এ পাঠান। WhatsApp খুললে রেস্টুরেন্টের সঠিক চ্যাট নির্বাচন করে Send করবেন।</p>
     <p class="order-status" id="order-status" aria-live="polite"></p>
   </div>
 </section>
@@ -508,10 +507,8 @@ footer {
   const addressField = document.getElementById('customer-address');
   const tableField = document.getElementById('table-number');
   function updateOrderFields() {
-    addressField.required = orderType.value === 'Delivery';
-    addressField.placeholder = orderType.value === 'Delivery'
-      ? 'ডেলিভারি ঠিকানা লিখুন'
-      : 'বিশেষ নির্দেশনা (ঐচ্ছিক)';
+    addressField.required = false;
+    addressField.placeholder = 'বিশেষ নির্দেশনা (ঐচ্ছিক)';
     tableField.hidden = orderType.value !== 'Dine-in';
   }
   orderType.addEventListener('change', updateOrderFields);
@@ -541,7 +538,7 @@ footer {
       'মোবাইল: ' + phone,
       'অর্ডারের ধরন: ' + type,
       ...(table && type === 'Dine-in' ? ['Table: ' + table] : []),
-      'ঠিকানা / নির্দেশনা: ' + (address || 'প্রযোজ্য নয়'),
+      'বিশেষ নির্দেশনা: ' + (address || 'নেই'),
       'খাবার:',
       ...lines
     ].join('\n');
