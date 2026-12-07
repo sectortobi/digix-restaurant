@@ -549,7 +549,10 @@ footer {
   function updateOrderFields() {
     addressField.required = false;
     addressField.placeholder = 'বিশেষ নির্দেশনা (ঐচ্ছিক)';
-    tableField.hidden = orderType.value !== 'Dine-in';
+    const isDineIn = orderType.value === 'Dine-in';
+    tableField.hidden = !isDineIn;
+    tableField.required = isDineIn;
+    if (!isDineIn) tableField.value = '';
   }
   orderType.addEventListener('change', updateOrderFields);
   updateOrderFields();
@@ -571,6 +574,11 @@ footer {
     const address = document.getElementById('customer-address').value.trim();
     const type = orderType.value;
     const table = tableField.value.trim();
+    if (type === 'Dine-in' && !table) {
+      status.textContent = 'Dine-in অর্ডারের জন্য Table number দিন।';
+      tableField.focus();
+      return;
+    }
     const lines = entries.map(([item, qty]) => '- ' + item + ' × ' + qty);
     const message = [
       'নতুন অর্ডার — Shah Amanat Restaurant',
