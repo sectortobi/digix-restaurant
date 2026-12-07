@@ -256,6 +256,38 @@ footer {
 
   .heading h2 {font-size:29px;}
 }
+
+.add-btn {
+  margin-top:14px;
+  border:0;
+  background:var(--green);
+  color:#fff;
+  padding:10px 15px;
+  border-radius:5px;
+  font:600 14px 'Hind Siliguri',sans-serif;
+  cursor:pointer;
+}
+.add-btn:hover {background:#526b52;}
+#cart-count {font-weight:700;}
+.order-section {background:#fffdf8;}
+.order-wrap {max-width:720px;margin:auto;background:#fff;border:1px solid #eee9dd;border-radius:12px;padding:24px;}
+.order-wrap h3 {color:var(--green);margin-bottom:12px;}
+.cart-list {list-style:none;margin:12px 0 20px;}
+.cart-list li {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee9dd;}
+.qty-controls {display:flex;align-items:center;gap:9px;}
+.qty-controls button {width:28px;height:28px;border:1px solid #d8d2c4;background:#faf8f1;border-radius:5px;cursor:pointer;}
+.order-form {display:grid;gap:12px;margin-top:18px;}
+.order-form input,.order-form textarea {width:100%;padding:12px;border:1px solid #ddd7ca;border-radius:6px;font:15px 'Hind Siliguri',sans-serif;}
+.order-form textarea {min-height:85px;resize:vertical;}
+.order-note {color:#777;font-size:13px;line-height:1.7;margin-top:12px;}
+.order-status {margin-top:12px;color:var(--green);font-weight:600;}
+@media(max-width:700px) {
+  nav {gap:8px;}
+  nav a {font-size:11px;}
+  nav .order-btn {display:inline-block;padding:8px 9px;}
+  .order-wrap {padding:17px;}
+}
+
 </style>
 </head>
 
@@ -269,6 +301,7 @@ footer {
     <a href="#menu">Menu</a>
     <a href="#about">About</a>
     <a href="#contact" class="order-btn">Contact</a>
+    <a href="#menu" class="order-btn" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
   </nav>
 </header>
 
@@ -311,6 +344,7 @@ footer {
       <div class="food-info">
         <h3>Special Biryani</h3>
         <p>সুস্বাদু মসলা ও সুগন্ধি চালের আয়োজন।</p>
+        <button class="add-btn" type="button" data-name="Special Biryani">Add to Order +</button>
       </div>
     </div>
 
@@ -319,6 +353,7 @@ footer {
       <div class="food-info">
         <h3>Grilled Chicken</h3>
         <p>মজাদার গ্রিলড চিকেনের বিশেষ স্বাদ।</p>
+        <button class="add-btn" type="button" data-name="Grilled Chicken">Add to Order +</button>
       </div>
     </div>
 
@@ -327,11 +362,34 @@ footer {
       <div class="food-info">
         <h3>Fresh Special</h3>
         <p>সতেজ উপকরণে তৈরি সুস্বাদু খাবার।</p>
+        <button class="add-btn" type="button" data-name="Fresh Special">Add to Order +</button>
       </div>
     </div>
 
   </div>
 
+</section>
+
+
+<section class="section order-section" id="order">
+  <div class="heading">
+    <small>YOUR ORDER</small>
+    <h2>আপনার অর্ডার</h2>
+    <p>পছন্দের খাবার যোগ করে অর্ডারের তথ্য পূরণ করুন।</p>
+  </div>
+  <div class="order-wrap">
+    <h3>Cart Items</h3>
+    <p id="empty-cart">এখনো কোনো খাবার যোগ করা হয়নি।</p>
+    <ul class="cart-list" id="cart-list"></ul>
+    <form class="order-form" id="order-form">
+      <input id="customer-name" type="text" placeholder="আপনার নাম" required>
+      <input id="customer-phone" type="tel" placeholder="মোবাইল নম্বর" required>
+      <textarea id="customer-address" placeholder="ডেলিভারি ঠিকানা / বিশেষ নির্দেশনা" required></textarea>
+      <button class="button" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+    </form>
+    <p class="order-note">অর্ডার পাঠানোর পর WhatsApp খুলবে। সেখানে রেস্টুরেন্টের সঠিক WhatsApp চ্যাট নির্বাচন করে মেসেজটি Send করবেন।</p>
+    <p class="order-status" id="order-status" aria-live="polite"></p>
+  </div>
 </section>
 
 <section class="section about" id="about">
@@ -366,6 +424,90 @@ footer {
   <br><br>
   Powered by DIGIX
 </footer>
+
+
+<script>
+(() => {
+  const cart = {};
+  const list = document.getElementById('cart-list');
+  const count = document.getElementById('cart-count');
+  const empty = document.getElementById('empty-cart');
+  const orderForm = document.getElementById('order-form');
+  const status = document.getElementById('order-status');
+
+  function renderCart() {
+    const entries = Object.entries(cart);
+    const total = entries.reduce((sum, [, qty]) => sum + qty, 0);
+    count.textContent = total;
+    empty.hidden = entries.length > 0;
+    list.innerHTML = '';
+    entries.forEach(([name, qty]) => {
+      const li = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = name;
+      const controls = document.createElement('span');
+      controls.className = 'qty-controls';
+      const minus = document.createElement('button');
+      minus.type = 'button';
+      minus.textContent = '−';
+      minus.setAttribute('aria-label', 'Remove one ' + name);
+      minus.addEventListener('click', () => {
+        cart[name]--;
+        if (cart[name] <= 0) delete cart[name];
+        renderCart();
+      });
+      const quantity = document.createElement('span');
+      quantity.textContent = qty;
+      const plus = document.createElement('button');
+      plus.type = 'button';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label', 'Add one ' + name);
+      plus.addEventListener('click', () => { cart[name]++; renderCart(); });
+      controls.append(minus, quantity, plus);
+      li.append(label, controls);
+      list.append(li);
+    });
+  }
+
+  document.querySelectorAll('.add-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const name = button.dataset.name;
+      cart[name] = (cart[name] || 0) + 1;
+      renderCart();
+      status.textContent = name + ' Cart-এ যোগ হয়েছে।';
+    });
+  });
+
+  document.getElementById('cart-link').addEventListener('click', event => {
+    event.preventDefault();
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  });
+
+  orderForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const entries = Object.entries(cart);
+    if (!entries.length) {
+      status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।';
+      return;
+    }
+    const name = document.getElementById('customer-name').value.trim();
+    const phone = document.getElementById('customer-phone').value.trim();
+    const address = document.getElementById('customer-address').value.trim();
+    const lines = entries.map(([item, qty]) => '- ' + item + ' × ' + qty);
+    const message = [
+      'নতুন অর্ডার — Shah Amanat Restaurant',
+      'নাম: ' + name,
+      'মোবাইল: ' + phone,
+      'ঠিকানা / নির্দেশনা: ' + address,
+      'খাবার:',
+      ...lines
+    ].join('\n');
+    window.location.href = 'https://wa.me/?text=' + encodeURIComponent(message);
+  });
+
+  renderCart();
+})();
+</script>
 
 </body>
 </html>
