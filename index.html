@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shah Amanat Restaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#344b38;
+  --cream:#faf8f1;
+  --gold:#b99458;
+  --text:#292d27;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+  background:var(--cream);
+  color:var(--text);
+  font-family:'Hind Siliguri',sans-serif;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+header {
+  background:#fffdf8;
+  padding:17px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #eae6da;
+}
+
+.logo {
+  color:var(--green);
+  font-size:21px;
+  font-weight:700;
+}
+
+.logo span {color:var(--gold);}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+nav a {
+  font-size:14px;
+  color:#454a42;
+}
+
+nav a:hover {color:var(--gold);}
+
+.order-btn {
+  background:var(--green);
+  color:white;
+  padding:11px 20px;
+  border-radius:5px;
+}
+
+.hero {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:35px;
+  padding:65px 8%;
+}
+
+.hero-content small {
+  color:var(--gold);
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.hero h1 {
+  font-size:clamp(35px,5vw,53px);
+  line-height:1.35;
+  color:var(--green);
+  margin:15px 0;
+}
+
+.hero p {
+  color:#70746b;
+  line-height:1.9;
+  font-size:16px;
+  margin-bottom:25px;
+}
+
+.hero-image img {
+  width:100%;
+  height:370px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.button {
+  display:inline-block;
+  padding:12px 23px;
+  background:var(--green);
+  color:white;
+  border-radius:5px;
+}
+
+.button:hover {background:#526b52;}
+
+.section {
+  padding:65px 8%;
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.heading small {
+  color:var(--gold);
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.heading h2 {
+  color:var(--green);
+  font-size:35px;
+  margin:8px 0;
+}
+
+.heading p {color:#777;}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.food-card {
+  background:white;
+  border:1px solid #eee9dd;
+  border-radius:10px;
+  overflow:hidden;
+  transition:transform .2s;
+}
+
+.food-card:hover {transform:translateY(-4px);}
+
+.food-card img {
+  width:100%;
+  height:210px;
+  object-fit:cover;
+}
+
+.food-info {padding:19px;}
+
+.food-info h3 {
+  color:var(--green);
+  font-size:21px;
+  margin-bottom:7px;
+}
+
+.food-info p {
+  color:#777;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+  background:#efeee5;
+}
+
+.about img {
+  width:100%;
+  height:330px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.about h2 {
+  font-size:34px;
+  color:var(--green);
+  margin:12px 0;
+}
+
+.about p {
+  line-height:1.9;
+  color:#6b7068;
+  margin-bottom:22px;
+}
+
+.contact {
+  text-align:center;
+  background:var(--green);
+  color:white;
+  padding:55px 20px;
+}
+
+.contact h2 {font-size:32px;}
+
+.contact p {
+  margin:12px 0 22px;
+  color:#e1e5dc;
+}
+
+footer {
+  background:#26372a;
+  color:#e6e9e2;
+  text-align:center;
+  padding:23px;
+  font-size:13px;
+}
+
+@media(max-width:700px) {
+  header {padding:15px 5%;}
+  .logo {font-size:17px;}
+  nav {gap:12px;}
+  nav a {font-size:12px;}
+  nav .order-btn {display:none;}
+
+  .hero {
+    grid-template-columns:1fr;
+    padding:42px 6%;
+    gap:25px;
+  }
+
+  .hero-image img {height:250px;}
+
+  .section {padding:48px 6%;}
+
+  .menu-grid {grid-template-columns:1fr;}
+
+  .food-card img {height:230px;}
+
+  .about {
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .about img {height:250px;}
+
+  .heading h2 {font-size:29px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SHAH AMANAT <span>✦</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="order-btn">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <small>WELCOME TO OUR RESTAURANT</small>
+
+    <h1>শাহ আমানত রেস্টুরেন্টে আপনাকে স্বাগতম</h1>
+
+    <p>
+      সুস্বাদু খাবার, মনোরম পরিবেশ এবং
+      আন্তরিক আতিথেয়তায় উপভোগ করুন
+      এক সুন্দর খাবারের অভিজ্ঞতা।
+    </p>
+
+    <a href="#menu" class="button">Explore Our Menu →</a>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+      alt="Restaurant Interior">
+  </div>
+
+</section>
+
+<section class="section" id="menu">
+
+  <div class="heading">
+    <small>OUR MENU</small>
+    <h2>আমাদের জনপ্রিয় খাবার</h2>
+    <p>স্বাদে ও মানে সেরা খাবারের আয়োজন</p>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="food-card">
+      <img src="https://images.unsplash.com/photo-1563379091339-03246963d96a?w=700" alt="Biryani">
+      <div class="food-info">
+        <h3>Special Biryani</h3>
+        <p>সুস্বাদু মসলা ও সুগন্ধি চালের আয়োজন।</p>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700" alt="Grilled food">
+      <div class="food-info">
+        <h3>Grilled Chicken</h3>
+        <p>মজাদার গ্রিলড চিকেনের বিশেষ স্বাদ।</p>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Food">
+      <div class="food-info">
+        <h3>Fresh Special</h3>
+        <p>সতেজ উপকরণে তৈরি সুস্বাদু খাবার।</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section about" id="about">
+
+  <img
+    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900"
+    alt="Restaurant">
+
+  <div>
+    <small>ABOUT US</small>
+    <h2>আমাদের সম্পর্কে</h2>
+
+    <p>
+      শাহ আমানত রেস্টুরেন্টে আপনাকে স্বাগতম।
+      আমাদের লক্ষ্য সুন্দর পরিবেশে
+      সুস্বাদু খাবার ও আন্তরিক সেবা প্রদান করা।
+    </p>
+
+    <a href="#contact" class="button">Contact Us</a>
+  </div>
+
+</section>
+
+<section class="contact" id="contact">
+  <h2>Visit Shah Amanat Restaurant</h2>
+  <p>আপনার আগমন আমাদের আনন্দিত করবে।</p>
+  <a href="#menu" class="button">Explore Menu</a>
+</section>
+
+<footer>
+  © 2026 Shah Amanat Restaurant
+  <br><br>
+  Powered by DIGIX
+</footer>
+
+</body>
+</html>
