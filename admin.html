@@ -26,7 +26,7 @@
 <p id="app-msg" class="msg"></p></section></main>
 <script>
 (() => {
- const db=window.supabase.createClient('https://mhbjcjtwblushagjlrky.supabase.co','sb_publishable_KuL37gQmx4ElFBnku8D-1w_DGfQLzpX');
+ const db=window.supabase.createClient('https://mhbjcjtwblushagjlrky.supabase.co','sb_publishable_KuL37gQmx4ElFBnku8D1-w_DGfQLzpX');
  const $=id=>document.getElementById(id); let categories=[];
  const say=(m)=>$('app-msg').textContent=m;
  async function sessionCheck(){const {data}=await db.auth.getSession();if(data.session) await enter(data.session.user);else showLogin();}
