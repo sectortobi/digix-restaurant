@@ -758,7 +758,7 @@ footer{background:#35101a}
     document.getElementById('no-menu-results').hidden = visible > 0;
   }
   async function loadMenu() {
-    const {data,error} = await db.from('menu_items').select('id,name,description,price,image_url,category_id,menu_categories(name)').eq('is_available',true).order('sort_order');
+    const {data,error} = await db.from('menu_items').select('id,name,description,price,image_url,video_url,category_id,menu_categories(name)').eq('is_available',true).order('sort_order');
     if (error || !data || !data.length) {
       console.warn('DIGIX menu load:', error?.message || 'No available menu items');
       menuById = {};
@@ -782,6 +782,7 @@ footer{background:#35101a}
       const cat = category.includes('biryani') ? 'biryani' : category.includes('grill') ? 'grill' : 'special';
       const card = document.createElement('article'); card.className = 'food-card';
       card.dataset.category = cat; card.dataset.search = (item.name + ' ' + (item.description || '')).toLowerCase();
+      const media = document.createElement('div'); media.className = 'food-media';
       const img = document.createElement('img'); img.src = item.image_url || 'https://images.unsplash.com/photo-1547592180-85f173990554?w=700'; img.alt = item.name; img.loading = 'lazy';
       img.onerror = () => {
         const fallback = document.createElement('div');
@@ -791,11 +792,22 @@ footer{background:#35101a}
         fallback.setAttribute('aria-label', item.name + ' image unavailable');
         img.replaceWith(fallback);
       };
+      media.append(img);
+      if (item.video_url) {
+        const video = document.createElement('video');
+        video.className = 'food-video'; video.src = item.video_url; video.muted = true;
+        video.loop = true; video.autoplay = true; video.playsInline = true;
+        video.preload = 'metadata'; video.setAttribute('aria-label', item.name + ' video preview');
+        video.addEventListener('error', () => { video.remove(); media.classList.remove('has-video'); });
+        video.addEventListener('canplay', () => media.classList.add('has-video'), {once:true});
+        video.addEventListener('click', () => { video.muted = !video.muted; });
+        media.append(video);
+      }
       const info = document.createElement('div'); info.className = 'food-info';
       const h = document.createElement('h3'); h.textContent = item.name;
       const p = document.createElement('p'); p.textContent = item.description || '';
       const price = document.createElement('p'); price.className = 'menu-price'; price.textContent = '৳' + Number(item.price).toLocaleString('en-BD');
-      info.append(h,p,price,addButton(item.name,item.id)); card.append(img,info); grid.append(card);
+      info.append(h,p,price,addButton(item.name,item.id)); card.append(media,info); grid.append(card);
     });
     document.getElementById('menu-search').addEventListener('input',applyFilters);
     document.querySelectorAll('.category-filter').forEach(b => b.addEventListener('click',applyFilters));
