@@ -481,7 +481,7 @@ footer{background:#1c3024}
     <div id="qr-table-banner" hidden style="margin:12px 0;padding:12px;border:1px solid #b99458;border-radius:8px;background:#fff8e9;color:#344b38;font-weight:700">আপনি Table <span id="qr-table-label"></span>-এর QR Code scan করেছেন। আপনার অর্ডার এই টেবিলে যাবে।</div>
     <form class="order-form" id="order-form">
       <input id="customer-name" type="text" placeholder="আপনার নাম" autocomplete="name" minlength="2" maxlength="80" required>
-      <input id="customer-phone" type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" autocomplete="tel" inputmode="tel" pattern="(?:\+?88)?01[3-9][0-9]{8}" minlength="11" maxlength="14" title="বাংলাদেশি মোবাইল নম্বর দিন: 01XXXXXXXXX অথবা +8801XXXXXXXXX" required>
+      <input id="customer-phone" type="tel" placeholder="মোবাইল নম্বর (ঐচ্ছিক)" autocomplete="tel" inputmode="tel" maxlength="20" aria-label="মোবাইল নম্বর ঐচ্ছিক">
       <select id="order-type" required>
         <option value="Takeaway">Takeaway / নিজে নিয়ে যাব</option>
         <option value="Dine-in">Dine-in / রেস্টুরেন্টে খাব</option>
@@ -754,7 +754,7 @@ footer{background:#1c3024}
     const content = document.getElementById('receipt-content');
     content.replaceChildren();
     const meta = document.createElement('div'); meta.className='receipt-meta';
-    [[ 'Order No.',String(data.order_number)],['Date',receiptDate],['Customer',receiptCustomer],['Phone',receiptPhone],['Order Type',receiptType],['Table',receiptType==='Dine-in'?receiptTable:'—']].forEach(([k,v])=>{const cell=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';cell.append(strong,document.createTextNode(v));meta.append(cell);});
+    [[ 'Order No.',String(data.order_number)],['Date',receiptDate],['Customer',receiptCustomer],['Phone',receiptPhone || '—'],['Order Type',receiptType],['Table',receiptType==='Dine-in'?receiptTable:'—']].forEach(([k,v])=>{const cell=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';cell.append(strong,document.createTextNode(v));meta.append(cell);});
     const table=document.createElement('table');table.className='receipt-items';
     const thead=document.createElement('thead');const hr=document.createElement('tr');
     ['Item','Qty','Price','Amount'].forEach(label=>{const th=document.createElement('th');th.textContent=label;hr.append(th);});thead.append(hr);table.append(thead);
