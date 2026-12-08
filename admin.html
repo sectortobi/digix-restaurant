@@ -8,6 +8,26 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
 <style>
 :root{--green:#344b38;--cream:#faf8f1;--gold:#b99458;--ink:#292d27;--line:#e9e4d8}*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--ink);font-family:'Hind Siliguri',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:700;color:var(--green)}.brand span{color:var(--gold)}.wrap{max-width:1180px;margin:auto;padding:28px 20px}.login{max-width:410px;margin:8vh auto;background:#fff;border:1px solid var(--line);padding:28px;border-radius:14px}.login h1{color:var(--green);margin-top:0}.field{display:grid;gap:6px;margin:13px 0}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dcd7cb;border-radius:7px;background:white}.btn{border:0;border-radius:7px;background:var(--green);color:white;padding:10px 16px}.btn.secondary{background:#eeeade;color:var(--green)}.btn.danger{background:#9a3e35}.muted{color:#777}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab{padding:9px 15px;border:1px solid var(--line);background:white;border-radius:8px;color:var(--green)}.tab.active{background:var(--green);color:white}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}.stat small{color:#777}.stat strong{display:block;font-size:27px;color:var(--green)}.panel{margin-top:16px;overflow:auto}.panel h2{margin:0 0 14px;color:var(--green);font-size:21px}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--green)}.status{padding:5px 9px;border-radius:20px;background:#f1eadb;display:inline-block}.msg{margin:12px 0;color:#9a3e35;min-height:22px}@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:18px 12px}.formgrid{grid-template-columns:1fr}}
+
+/* Shah Amanat burgundy theme */
+:root{--green:#681d2d;--g:#681d2d;--gold:#d2a45e;--bg:#fbf6f0;--cream:#fbf6f0;--ink:#302326;--line:#eadbd3}
+body{background:#fbf6f0;color:#302326}
+.top,.head{background:#fffaf5;border-bottom:1px solid #eadbd3}
+.brand,.head b{color:#681d2d}
+.brand span{color:#c58b3d}
+.btn,button{background:#681d2d}
+.btn.secondary{background:#f2e7df;color:#681d2d}
+.btn.danger{background:#9a3544}
+.tab{border-color:#eadbd3;color:#681d2d;background:#fffdfa}
+.tab.active{background:#681d2d;color:#fff}
+.stat,.panel,.login,.food,.receipt{border-color:#eadbd3;box-shadow:0 8px 24px rgba(77,25,34,.06)}
+.stat strong,.panel h2,.login h1,.food p{color:#681d2d}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#c58b3d;box-shadow:0 0 0 3px rgba(197,139,61,.14)}
+.card{border-top-color:#d2a45e;box-shadow:0 9px 24px rgba(77,25,34,.09)}
+.status{background:#f5e9df;color:#681d2d}
+.wait-time{background:#f5e9df;color:#681d2d}
+@media(max-width:700px){.top,.head{background:#fffaf5}}
+
 </style></head>
 <body>
 <header class="top"><div class="brand">DIGIX <span>✦</span> <small style="font-size:13px;color:#777">Restaurant Admin</small></div><nav style="display:flex;gap:7px;flex-wrap:wrap"><a class="btn secondary" href="pos.html" style="text-decoration:none">POS</a><a class="btn secondary" href="kitchen.html" style="text-decoration:none">Kitchen</a><button id="logout" class="btn secondary hidden">Logout</button></nav></header>
