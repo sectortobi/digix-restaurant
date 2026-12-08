@@ -390,8 +390,8 @@ footer {
     <ul class="cart-list" id="cart-list"></ul>
     <button class="add-btn" id="clear-cart" type="button">Clear Cart</button>
     <form class="order-form" id="order-form">
-      <input id="customer-name" type="text" placeholder="আপনার নাম" autocomplete="name" required>
-      <input id="customer-phone" type="tel" placeholder="মোবাইল নম্বর" autocomplete="tel" required>
+      <input id="customer-name" type="text" placeholder="আপনার নাম" autocomplete="name" minlength="2" maxlength="80" required>
+      <input id="customer-phone" type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" autocomplete="tel" inputmode="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" minlength="11" maxlength="14" title="বাংলাদেশি মোবাইল নম্বর দিন: 01XXXXXXXXX অথবা +8801XXXXXXXXX" required>
       <select id="order-type" required>
         <option value="Takeaway">Takeaway / নিজে নিয়ে যাব</option>
         <option value="Dine-in">Dine-in / রেস্টুরেন্টে খাব</option>
