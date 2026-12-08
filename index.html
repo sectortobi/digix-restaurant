@@ -366,36 +366,7 @@ footer {
       <button class="category-filter" type="button" data-filter="special">অন্যান্য</button>
     </div>
   </div>
-  <div class="menu-grid" id="menu-grid">
-
-    <div class="food-card" data-category="biryani" data-search="special biryani বিরিয়ানি">
-      <img src="https://images.deliveryhero.io/image/fd-bd/LH/h8t7-listing.jpg" alt="Biryani">
-      <div class="food-info">
-        <h3>Special Biryani</h3>
-        <p>সুস্বাদু মসলা ও সুগন্ধি চালের আয়োজন।</p>
-        <button class="add-btn" type="button" data-name="Special Biryani">Add to Order +</button>
-      </div>
-    </div>
-
-    <div class="food-card" data-category="grill" data-search="grilled chicken grill চিকেন">
-      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700" alt="Grilled food">
-      <div class="food-info">
-        <h3>Grilled Chicken</h3>
-        <p>মজাদার গ্রিলড চিকেনের বিশেষ স্বাদ।</p>
-        <button class="add-btn" type="button" data-name="Grilled Chicken">Add to Order +</button>
-      </div>
-    </div>
-
-    <div class="food-card" data-category="special" data-search="fresh special fresh সতেজ">
-      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Food">
-      <div class="food-info">
-        <h3>Fresh Special</h3>
-        <p>সতেজ উপকরণে তৈরি সুস্বাদু খাবার।</p>
-        <button class="add-btn" type="button" data-name="Fresh Special">Add to Order +</button>
-      </div>
-    </div>
-
-  </div>
+  <div class="menu-grid" id="menu-grid"></div>
   <p class="no-menu-results" id="no-menu-results" hidden>কোনো খাবার পাওয়া যায়নি।</p>
 
 </section>
@@ -612,6 +583,7 @@ footer {
   const empty = document.getElementById('empty-cart');
   const status = document.getElementById('order-status');
   const grid = document.getElementById('menu-grid');
+  grid.innerHTML = '';
   let menuByName = {};
   function drawCart() {
     const cart = readCart();
@@ -661,9 +633,23 @@ footer {
   }
   async function loadMenu() {
     const {data,error} = await db.from('menu_items').select('id,name,description,price,image_url,category_id,menu_categories(name)').eq('is_available',true).order('sort_order');
-    if (error) { console.warn('DIGIX menu load:',error.message); return; }
-    if (!data || !data.length) return;
+    if (error || !data || !data.length) {
+      console.warn('DIGIX menu load:', error?.message || 'No available menu items');
+      menuByName = {};
+      grid.innerHTML = '';
+      document.getElementById('no-menu-results').hidden = false;
+      document.getElementById('no-menu-results').textContent = error
+        ? 'Menu এখন লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।'
+        : 'এখনো কোনো খাবার Menu-তে যোগ করা হয়নি।';
+      status.textContent = 'Menu পাওয়া যাচ্ছে না। অর্ডার করার আগে রেস্টুরেন্টের সঙ্গে যোগাযোগ করুন।';
+      writeCart({});
+      drawCart();
+      return;
+    }
     menuByName = Object.fromEntries(data.map(x => [x.name,x]));
+    const validCart = readCart();
+    Object.keys(validCart).forEach(name => { if (!menuByName[name]) delete validCart[name]; });
+    writeCart(validCart);
     grid.innerHTML = '';
     data.forEach(item => {
       const category = (item.menu_categories?.name || 'Others').toLowerCase();
