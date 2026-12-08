@@ -435,96 +435,6 @@ footer {
 
 <script>
 (() => {
-  const CART_STORAGE_KEY = 'shah-amanat-cart-v1';
-  let cart = {};
-  try {
-    const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '{}');
-    if (savedCart && typeof savedCart === 'object' && !Array.isArray(savedCart)) {
-      Object.entries(savedCart).forEach(([name, qty]) => {
-        if (['Special Biryani','Grilled Chicken','Fresh Special'].includes(name) && Number.isInteger(qty) && qty > 0 && qty < 100) cart[name] = qty;
-      });
-    }
-  } catch (error) { cart = {}; }
-  const list = document.getElementById('cart-list');
-  const count = document.getElementById('cart-count');
-  const empty = document.getElementById('empty-cart');
-  const orderForm = document.getElementById('order-form');
-  const status = document.getElementById('order-status');
-
-  function renderCart() {
-    const entries = Object.entries(cart);
-    const total = entries.reduce((sum, [, qty]) => sum + qty, 0);
-    count.textContent = total;
-    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (error) {}
-    empty.hidden = entries.length > 0;
-    list.innerHTML = '';
-    entries.forEach(([name, qty]) => {
-      const li = document.createElement('li');
-      const label = document.createElement('span');
-      label.textContent = name;
-      const controls = document.createElement('span');
-      controls.className = 'qty-controls';
-      const minus = document.createElement('button');
-      minus.type = 'button';
-      minus.textContent = '−';
-      minus.setAttribute('aria-label', 'Remove one ' + name);
-      minus.addEventListener('click', () => {
-        cart[name]--;
-        if (cart[name] <= 0) delete cart[name];
-        renderCart();
-      });
-      const quantity = document.createElement('span');
-      quantity.textContent = qty;
-      const plus = document.createElement('button');
-      plus.type = 'button';
-      plus.textContent = '+';
-      plus.setAttribute('aria-label', 'Add one ' + name);
-      plus.addEventListener('click', () => { cart[name]++; renderCart(); });
-      controls.append(minus, quantity, plus);
-      li.append(label, controls);
-      list.append(li);
-    });
-  }
-
-  document.querySelectorAll('.add-btn[data-name]').forEach(button => {
-    button.addEventListener('click', () => {
-      const name = button.dataset.name;
-      cart[name] = (cart[name] || 0) + 1;
-      renderCart();
-      status.textContent = name + ' Cart-এ যোগ হয়েছে।';
-    });
-  });
-
-  const searchInput = document.getElementById('menu-search');
-  const menuCards = [...document.querySelectorAll('.food-card')];
-  const filterButtons = [...document.querySelectorAll('.category-filter')];
-  const noMenuResults = document.getElementById('no-menu-results');
-  let activeCategory = 'all';
-  function filterMenu() {
-    const query = searchInput.value.trim().toLocaleLowerCase();
-    let visibleCount = 0;
-    menuCards.forEach(card => {
-      const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
-      const matchesSearch = (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase().includes(query);
-      const visible = matchesCategory && matchesSearch;
-      card.hidden = !visible;
-      if (visible) visibleCount++;
-    });
-    noMenuResults.hidden = visibleCount > 0;
-  }
-  searchInput.addEventListener('input', filterMenu);
-  filterButtons.forEach(button => button.addEventListener('click', () => {
-    activeCategory = button.dataset.filter;
-    filterButtons.forEach(item => item.classList.toggle('active', item === button));
-    filterMenu();
-  }));
-
-  document.getElementById('clear-cart').addEventListener('click', () => {
-    cart = {};
-    renderCart();
-    status.textContent = 'Cart খালি করা হয়েছে।';
-  });
-
   const navToggle = document.getElementById('nav-toggle');
   const mainNav = document.getElementById('main-nav');
   navToggle.addEventListener('click', () => {
@@ -539,13 +449,9 @@ footer {
     navToggle.setAttribute('aria-label', 'Open navigation');
     navToggle.textContent = '☰';
   }));
-
   const orderType = document.getElementById('order-type');
-  const addressField = document.getElementById('customer-address');
   const tableField = document.getElementById('table-number');
   function updateOrderFields() {
-    addressField.required = false;
-    addressField.placeholder = 'বিশেষ নির্দেশনা (ঐচ্ছিক)';
     const isDineIn = orderType.value === 'Dine-in';
     tableField.hidden = !isDineIn;
     tableField.required = isDineIn;
@@ -553,18 +459,10 @@ footer {
   }
   orderType.addEventListener('change', updateOrderFields);
   updateOrderFields();
-
   document.getElementById('cart-link').addEventListener('click', event => {
     event.preventDefault();
     document.getElementById('order').scrollIntoView({behavior:'smooth'});
   });
-
-  orderForm.addEventListener('submit', event => {
-    event.preventDefault();
-    status.textContent = 'Menu লোড হচ্ছে। কয়েক সেকেন্ড পর আবার অর্ডার পাঠান।';
-  });
-
-  renderCart();
 })();
 </script>
 
