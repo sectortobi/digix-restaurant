@@ -777,6 +777,18 @@ footer{background:#35101a}
     Object.keys(validCart).forEach(id => { if (!menuById[id]) delete validCart[id]; });
     writeCart(validCart);
     grid.innerHTML = '';
+    const foodVideoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          video.preload = 'auto';
+          const playAttempt = video.play();
+          if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, {rootMargin:'180px 0px',threshold:0.12}) : null;
     data.forEach(item => {
       const category = (item.menu_categories?.name || 'Others').toLowerCase();
       const cat = category.includes('biryani') ? 'biryani' : category.includes('grill') ? 'grill' : 'special';
@@ -796,12 +808,14 @@ footer{background:#35101a}
       if (item.video_url) {
         const video = document.createElement('video');
         video.className = 'food-video'; video.src = item.video_url; video.muted = true;
-        video.loop = true; video.autoplay = true; video.playsInline = true;
-        video.preload = 'metadata'; video.setAttribute('aria-label', item.name + ' video preview');
+        video.loop = true; video.autoplay = false; video.playsInline = true;
+        video.preload = 'none'; video.setAttribute('aria-label', item.name + ' video preview');
         video.addEventListener('error', () => { video.remove(); media.classList.remove('has-video'); });
         video.addEventListener('canplay', () => media.classList.add('has-video'), {once:true});
         video.addEventListener('click', () => { video.muted = !video.muted; });
         media.append(video);
+        if (foodVideoObserver) foodVideoObserver.observe(video);
+        else { video.preload = 'auto'; video.play().catch(() => {}); }
       }
       const info = document.createElement('div'); info.className = 'food-info';
       const h = document.createElement('h3'); h.textContent = item.name;
