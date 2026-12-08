@@ -671,8 +671,11 @@ footer {
     event.preventDefault(); event.stopImmediatePropagation(); writeCart({}); drawCart(); status.textContent = 'Cart খালি করা হয়েছে।';
   }, true);
   document.getElementById('order-form').addEventListener('submit', async event => {
-    if (!Object.keys(menuByName).length) return;
     event.preventDefault(); event.stopImmediatePropagation();
+    if (!Object.keys(menuByName).length) {
+      status.textContent = 'Menu এখনো লোড হয়নি। পেজ Refresh করে আবার চেষ্টা করুন।';
+      return;
+    }
     const cart = readCart();
     if (!Object.keys(cart).length) { status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।'; return; }
     const type = document.getElementById('order-type').value === 'Dine-in' ? 'dine_in' : 'takeaway';
@@ -687,8 +690,16 @@ footer {
     if (payload.p_items.some(x => !x.menu_item_id)) { status.textContent = 'Cart-এর একটি খাবার আর পাওয়া যাচ্ছে না। পেজ Refresh করুন।'; return; }
     const submit = event.submitter;
     if (submit) { submit.disabled = true; submit.textContent = 'অর্ডার পাঠানো হচ্ছে...'; }
-    const {data,error} = await db.rpc('place_website_order',payload);
-    if (submit) { submit.disabled = false; submit.textContent = 'অর্ডার পাঠান'; }
+    let result;
+    try {
+      result = await db.rpc('place_website_order',payload);
+    } catch (error) {
+      status.textContent = 'সংযোগ সমস্যার কারণে অর্ডার পাঠানো যায়নি। আবার চেষ্টা করুন।';
+      return;
+    } finally {
+      if (submit) { submit.disabled = false; submit.textContent = 'অর্ডার পাঠান'; }
+    }
+    const {data,error} = result;
     if (error) { status.textContent = 'অর্ডার পাঠানো যায়নি: ' + error.message; return; }
     writeCart({}); drawCart();
     status.textContent = 'অর্ডার সফল! Order #' + data.order_number + ' | মোট ৳' + Number(data.total).toLocaleString('en-BD') + '। রেস্টুরেন্ট অর্ডারটি নিশ্চিত করবে।';
