@@ -1,0 +1,128 @@
+/* DIGIX Atelier — Shah Amanat Restaurant visual system */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--dx-ink:#17231e;--dx-forest:#173c30;--dx-forest2:#245744;--dx-copper:#c18b55;--dx-copper2:#e0b77d;--dx-paper:#f6f2e9;--dx-white:#fffdf8;--dx-muted:#788078;--dx-line:#e8e0d2;--dx-shadow:0 22px 60px rgba(23,35,30,.10)}
+*{scrollbar-color:#c8b99f transparent}
+body{font-family:'DM Sans','Hind Siliguri',sans-serif!important;background:var(--dx-paper)!important;color:var(--dx-ink)!important}
+button,input,select,textarea{font:inherit}
+a{transition:color .2s,background .2s,transform .2s}
+button{transition:transform .2s,box-shadow .2s,background .2s}
+button:hover,.btn:hover,.button:hover,.add-btn:hover{transform:translateY(-2px)}
+/* Customer storefront */
+body:has(.hero) header{position:sticky;top:0;z-index:80;padding:14px clamp(18px,6vw,92px);background:rgba(250,248,241,.91)!important;backdrop-filter:blur(18px);border-bottom:1px solid rgba(193,139,85,.2);box-shadow:0 8px 30px rgba(23,35,30,.06)}
+.logo{font-family:'Playfair Display',serif!important;font-size:24px!important;letter-spacing:-.5px;color:var(--dx-forest)!important}
+.logo span{color:var(--dx-copper)!important}
+body:has(.hero) nav a{font-weight:700;color:#46544b}
+body:has(.hero) nav a:hover{color:var(--dx-copper)}
+.order-btn,.button,.add-btn{background:var(--dx-forest)!important;color:white!important;border:1px solid var(--dx-forest)!important;border-radius:999px!important;padding:12px 22px!important;font-weight:800!important;box-shadow:0 9px 22px rgba(23,60,48,.18)}
+.hero{position:relative;isolation:isolate;min-height:610px;padding:clamp(55px,8vw,112px) clamp(22px,8vw,120px)!important;gap:clamp(30px,5vw,76px)!important;background:radial-gradient(ellipse at 80% 12%,rgba(193,139,85,.2),transparent 34%),linear-gradient(125deg,#f8f4e9 0%,#f0eadc 48%,#e5e9dc 100%)!important;overflow:hidden}
+.hero:before{content:'SHAH AMANAT';position:absolute;z-index:-1;right:-25px;bottom:-52px;font:800 clamp(65px,13vw,190px)/1 'Playfair Display',serif;letter-spacing:-.07em;color:rgba(23,60,48,.045);white-space:nowrap}
+.hero-content small,.heading small{color:var(--dx-copper)!important;letter-spacing:3px!important;font-weight:800}
+.hero h1{font:800 clamp(40px,5.6vw,76px)/1.12 'Playfair Display','Hind Siliguri',serif!important;letter-spacing:-1.8px;color:var(--dx-forest)!important;max-width:700px}
+.hero p{font-size:clamp(15px,1.4vw,18px)!important;line-height:1.9!important;color:#667168!important;max-width:530px}
+.hero-image{position:relative;padding:0 12px 12px 0}
+.hero-image:after{inset:18px -8px -8px 18px!important;border:1px solid var(--dx-copper)!important;border-radius:24px!important}
+.hero-image img{height:clamp(290px,38vw,500px)!important;border-radius:22px!important;box-shadow:0 28px 70px rgba(23,35,30,.22)!important}
+.section{padding:clamp(55px,7vw,94px) clamp(18px,7vw,105px)!important}
+.heading h2{font:700 clamp(30px,4vw,46px)/1.2 'Playfair Display','Hind Siliguri',serif!important;color:var(--dx-forest)!important}
+.heading p{color:var(--dx-muted)!important}
+.menu-tools{max-width:850px!important}
+.menu-search{border:1px solid var(--dx-line)!important;border-radius:999px!important;background:var(--dx-white)!important;padding:15px 22px!important;box-shadow:0 8px 25px rgba(23,35,30,.045)}
+.category-filter{border:1px solid #d8d2c4!important;border-radius:999px!important;padding:10px 18px!important;background:#fffdf8!important;color:var(--dx-forest)!important;font-weight:800!important}
+.category-filter.active,.category-filter:hover{background:var(--dx-forest)!important;color:white!important;border-color:var(--dx-forest)!important}
+.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important}
+.food-card{border:1px solid rgba(193,139,85,.22)!important;border-radius:20px!important;background:var(--dx-white)!important;box-shadow:0 10px 32px rgba(23,35,30,.06)!important;overflow:hidden;transition:transform .3s,box-shadow .3s!important}
+.food-card:hover{transform:translateY(-8px)!important;box-shadow:0 24px 50px rgba(23,35,30,.14)!important}
+.food-card img,.food-image-fallback{width:100%;height:235px!important;object-fit:cover;transition:transform .5s}
+.food-card:hover img{transform:scale(1.045)}
+.food-info{padding:21px!important}
+.food-info h3{font:700 22px/1.3 'Playfair Display','Hind Siliguri',serif!important;color:var(--dx-forest)!important}
+.food-info p{color:#758077!important}
+.menu-price{font:800 20px 'DM Sans',sans-serif!important;color:#a66d37!important}
+.add-btn{width:100%;margin-top:16px!important;border-radius:12px!important;padding:13px!important}
+.order-section{background:linear-gradient(135deg,#e9eee5,#f8f4e9 60%,#eee5d6)!important}
+.order-wrap{max-width:850px!important;border:1px solid rgba(193,139,85,.28)!important;border-radius:24px!important;background:rgba(255,253,248,.95)!important;box-shadow:var(--dx-shadow)!important;padding:clamp(20px,4vw,38px)!important}
+.order-wrap h3{color:var(--dx-forest)!important}
+.order-form input,.order-form select,.order-form textarea{border:1px solid #ded8cb!important;border-radius:12px!important;background:#fff!important;padding:14px 16px!important}
+.order-form input:focus,.order-form select:focus,.order-form textarea:focus{border-color:var(--dx-copper)!important;box-shadow:0 0 0 4px rgba(193,139,85,.13)!important}
+#cart-total,.receipt-total{color:#9d672f!important;font-weight:900!important}
+.about{background:#e9ede4!important;padding-left:clamp(20px,8vw,120px)!important;padding-right:clamp(20px,8vw,120px)!important}
+.about img{border-radius:22px!important;box-shadow:var(--dx-shadow)!important}
+.about h2{font:700 clamp(30px,4vw,44px)/1.2 'Playfair Display','Hind Siliguri',serif!important;color:var(--dx-forest)!important}
+.contact{background:radial-gradient(circle at 75% 0%,#35634c,#173c30 65%)!important}
+footer{background:#102a21!important}
+.receipt-panel{border-radius:18px!important;border-color:var(--dx-copper)!important}
+/* Staff console shell */
+body:has(#dashboard),body:has(#app),body:has(#board){background:radial-gradient(ellipse at 8% 0%,rgba(193,139,85,.11),transparent 35%),#f2f0e9!important;min-height:100vh}
+body:has(#dashboard) .top,body:has(#app) .head,body:has(#board) .head{position:sticky;top:0;z-index:50;padding:16px clamp(14px,3vw,34px)!important;background:rgba(255,253,248,.94)!important;backdrop-filter:blur(16px);border-bottom:1px solid var(--dx-line)!important;box-shadow:0 8px 28px rgba(23,35,30,.06)}
+.brand,body:has(#app) .head b,body:has(#board) .head b{font:800 22px 'Playfair Display',serif!important;color:var(--dx-forest)!important}
+.brand span{color:var(--dx-copper)!important}
+.wrap{max-width:1540px!important;margin:0 auto!important;padding:clamp(14px,2.5vw,34px)!important}
+.panel,.login,.stat,.card,.receipt{background:var(--dx-white)!important;border:1px solid var(--dx-line)!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(23,35,30,.055)!important}
+.login{max-width:440px!important;margin:7vh auto!important;padding:30px!important}
+.login h1,.login h2,.panel h2{font-family:'Playfair Display',serif!important;color:var(--dx-forest)!important}
+.field label{font-weight:800;color:#58635b}
+input,select,textarea{border:1px solid #ddd7ca!important;border-radius:10px!important;background:#fffdf9!important;padding:11px 13px!important;color:var(--dx-ink)}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--dx-copper)!important;box-shadow:0 0 0 3px rgba(193,139,85,.13)!important}
+.btn,button{background:var(--dx-forest)!important;color:#fff!important;border:1px solid var(--dx-forest)!important;border-radius:10px!important;padding:10px 15px!important;font-weight:800!important}
+.btn.secondary{background:#f0ede4!important;color:var(--dx-forest)!important;border-color:#ddd4c4!important}
+.btn.danger{background:#9e3940!important;border-color:#9e3940!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{background:#fffdf8!important;color:var(--dx-forest)!important;border:1px solid var(--dx-line)!important;border-radius:999px!important;padding:10px 17px!important;font-weight:800}
+.tab.active{background:var(--dx-forest)!important;color:#fff!important;border-color:var(--dx-forest)!important}
+.stats{gap:14px!important}
+.stat{padding:20px!important;min-height:108px}
+.stat small{color:var(--dx-muted)!important;font-weight:700}
+.stat strong{font:800 clamp(23px,3vw,32px) 'DM Sans',sans-serif!important;color:var(--dx-forest)!important}
+.toolbar{gap:14px!important}
+.muted,.meta{color:var(--dx-muted)!important}
+table{border-collapse:separate!important;border-spacing:0!important;width:100%}
+th{background:#e9eee5!important;color:var(--dx-forest)!important;font-weight:800}
+td,th{padding:12px 13px!important;border-bottom:1px solid var(--dx-line)!important}
+tr:last-child td{border-bottom:0!important}
+.layout{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(330px,.85fr)!important;gap:20px!important;align-items:start}
+.layout>.panel{padding:22px!important}
+.menu{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(145px,1fr))!important;gap:12px!important}
+.food{padding:15px!important;border:1px solid var(--dx-line)!important;border-radius:14px!important;background:#fffdf8!important;box-shadow:0 6px 18px rgba(23,35,30,.045)!important}
+.food h3{font:700 17px 'Playfair Display',serif!important;color:var(--dx-forest)!important}
+.food p{color:#a66d37!important;font-weight:800}
+.cartrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--dx-line)}
+#total{color:#a66d37!important;font-weight:900!important}
+#checkout{min-height:50px!important;width:100%;margin-top:12px}
+.grid{gap:16px!important}
+.card{padding:20px!important;border-top:4px solid var(--dx-copper)!important}
+.card h3{font:700 22px 'Playfair Display',serif!important;color:var(--dx-forest)!important}
+.status{display:inline-flex;background:#e8eee6!important;color:var(--dx-forest)!important;border-radius:999px!important;padding:6px 11px!important;font-weight:800}
+.wait-time{border-radius:9px!important;background:#edf2e9!important;color:var(--dx-forest)!important;font-weight:800}
+.wait-time.late{background:#fff0e9!important;color:#a33!important}
+.items{line-height:1.9}
+.msg{color:#9b343a!important;font-weight:700}
+.receipt{padding:25px!important}
+.hidden{display:none!important}
+@media(max-width:900px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.layout{grid-template-columns:1fr!important}}
+@media(max-width:700px){
+ body:has(.hero) header{padding:12px 16px!important}
+ .logo{font-size:19px!important}
+ .hero{grid-template-columns:1fr!important;min-height:0!important;padding:48px 22px 58px!important}
+ .hero h1{font-size:39px!important;line-height:1.17!important}
+ .hero-image img{height:255px!important}
+ .section{padding:55px 17px!important}
+ .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .food-card{border-radius:14px!important}
+ .food-card img,.food-image-fallback{height:142px!important}
+ .food-info{padding:12px!important}
+ .food-info h3{font-size:16px!important}
+ .food-info p{font-size:12px!important}
+ .menu-price{font-size:16px!important}
+ .add-btn{font-size:12px!important;padding:10px 7px!important}
+ .about{grid-template-columns:1fr!important;gap:20px!important}
+ .about img{height:230px!important}
+ .order-wrap{padding:17px!important}
+ .wrap{padding:12px!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stat{padding:14px!important;min-height:90px}
+ .layout>.panel{padding:15px!important}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .card{padding:15px!important}
+ .toolbar{align-items:flex-start!important}
+}
+@media(max-width:370px){.menu-grid{grid-template-columns:1fr!important}.food-card img{height:190px!important}}
