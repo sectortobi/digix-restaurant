@@ -590,33 +590,7 @@ footer {
 
   orderForm.addEventListener('submit', event => {
     event.preventDefault();
-    const entries = Object.entries(cart);
-    if (!entries.length) {
-      status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।';
-      return;
-    }
-    const name = document.getElementById('customer-name').value.trim();
-    const phone = document.getElementById('customer-phone').value.trim();
-    const address = document.getElementById('customer-address').value.trim();
-    const type = orderType.value;
-    const table = tableField.value.trim();
-    if (type === 'Dine-in' && !table) {
-      status.textContent = 'Dine-in অর্ডারের জন্য Table number দিন।';
-      tableField.focus();
-      return;
-    }
-    const lines = entries.map(([item, qty]) => '- ' + item + ' × ' + qty);
-    const message = [
-      'নতুন অর্ডার — Shah Amanat Restaurant',
-      'নাম: ' + name,
-      'মোবাইল: ' + phone,
-      'অর্ডারের ধরন: ' + type,
-      ...(table && type === 'Dine-in' ? ['Table: ' + table] : []),
-      'বিশেষ নির্দেশনা: ' + (address || 'নেই'),
-      'খাবার:',
-      ...lines
-    ].join('\n');
-    window.location.href = 'https://wa.me/?text=' + encodeURIComponent(message);
+    status.textContent = 'Menu লোড হচ্ছে। কয়েক সেকেন্ড পর আবার অর্ডার পাঠান।';
   });
 
   renderCart();
