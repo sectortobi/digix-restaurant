@@ -499,6 +499,8 @@ footer {
     orderTypeInput.value = 'Dine-in';
     orderTypeInput.disabled = true;
     tableInput.value = qrTable;
+    tableInput.hidden = false;
+    tableInput.required = true;
     tableInput.readOnly = true;
     tableInput.required = true;
     tableInput.placeholder = 'QR থেকে নির্ধারিত টেবিল';
@@ -678,8 +680,17 @@ footer {
     writeCart({}); drawCart();
     status.textContent = 'অর্ডার সফল! Order #' + data.order_number + '। রসিদ নিচে দেখুন।';
     event.target.reset();
-    document.getElementById('order-type').value = 'Takeaway';
-    document.getElementById('table-number').hidden = true;
+    if (qrTable && /^[A-Za-z0-9-]{1,12}$/.test(qrTable)) {
+      document.getElementById('order-type').value = 'Dine-in';
+      document.getElementById('order-type').disabled = true;
+      document.getElementById('table-number').value = qrTable;
+      document.getElementById('table-number').readOnly = true;
+      document.getElementById('table-number').required = true;
+      document.getElementById('table-number').hidden = false;
+    } else {
+      document.getElementById('order-type').value = 'Takeaway';
+      document.getElementById('table-number').hidden = true;
+    }
   }, true);
   drawCart();
   loadMenu();
