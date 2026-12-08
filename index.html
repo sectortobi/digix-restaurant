@@ -415,6 +415,75 @@ footer{background:#1c3024}
 }
 @media(max-width:370px){.menu-grid{grid-template-columns:1fr}.food-card img{height:190px}}
 
+
+/* Video reference redesign: premium burgundy restaurant look */
+:root{--green:#651b2a;--green-2:#8b2638;--cream:#fbf6f0;--gold:#d6a85f;--text:#2d2020;--ink:#2d2020;--muted:#776b67}
+body{background:#fbf7f2;color:#2d2020}
+header{background:rgba(255,250,245,.96);border-bottom:1px solid #eadbd3;box-shadow:0 7px 28px rgba(70,20,30,.09)}
+.logo{color:#641b2a;letter-spacing:1px}
+.logo span{color:#c58b3d}
+nav a{color:#49383a}
+nav a:hover{color:#a62d43}
+.order-btn,.nav-toggle{background:#681d2d;color:#fff;border-color:#681d2d}
+nav .order-btn{color:#fff}
+.hero{min-height:570px;background:radial-gradient(circle at 78% 25%,rgba(255,255,255,.10),transparent 25%),linear-gradient(120deg,#4b1422 0%,#761f32 58%,#9a3341 100%);color:#fff;padding-top:76px;padding-bottom:76px}
+.hero:before{border-color:rgba(232,190,125,.25);box-shadow:0 0 0 22px rgba(232,190,125,.04),0 0 0 45px rgba(232,190,125,.025)}
+.hero-content small,.heading small{color:#d9ad68}
+.hero h1{color:#fff;text-shadow:none;font-size:clamp(36px,5.2vw,58px);line-height:1.28}
+.hero p{color:#f0dfe0}
+.hero .button,.button{background:#d5a45c;color:#38141c;border-radius:4px;box-shadow:0 10px 24px rgba(22,5,10,.22)}
+.hero .button:hover,.button:hover{background:#edc47f}
+.hero-image:after{border-color:#d8ad6d}
+.hero-image img{border-radius:4px;box-shadow:0 24px 55px rgba(20,5,10,.32)}
+.section{padding-top:82px;padding-bottom:82px}
+.heading h2{color:#641b2a}
+.heading p{color:#776b67}
+.menu-tools{max-width:900px}
+.menu-search{border:1px solid #e5d5ce;background:#fffdfa}
+.category-filter{border-color:#e5d5ce;background:#fffdfa;color:#681d2d}
+.category-filter.active,.category-filter:hover{background:#681d2d;border-color:#681d2d;color:white}
+.menu-grid{gap:25px}
+.food-card{border:1px solid #eadbd3;border-radius:5px;background:#fffdfa;box-shadow:0 12px 30px rgba(77,25,34,.08)}
+.food-card:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(77,25,34,.16)}
+.food-card img,.food-image-fallback{height:235px}
+.food-info h3{color:#541725}
+.food-info p{color:#776b67}
+.menu-price{color:#a36c2e}
+.add-btn{background:#681d2d;border-radius:4px;box-shadow:0 6px 15px rgba(104,29,45,.15)}
+.add-btn:hover{background:#8b2638}
+.order-section{background:linear-gradient(140deg,#f1e7df,#fffaf5 58%,#f0e4db)}
+.order-section:before{border-color:rgba(104,29,45,.16);box-shadow:0 0 0 25px rgba(104,29,45,.025),0 0 0 50px rgba(104,29,45,.018)}
+.order-wrap{border:1px solid #ead8ce;border-radius:6px;box-shadow:0 22px 55px rgba(77,25,34,.12)}
+.order-wrap h3{color:#681d2d}
+#cart-total{color:#681d2d!important;background:#f6e9df}
+.order-form input:focus,.order-form select:focus,.order-form textarea:focus,.menu-search:focus{border-color:#b77c4a;box-shadow:0 0 0 3px rgba(183,124,74,.15)}
+.order-note{border-left-color:#c58b3d;background:#faf1e9}
+.about{background:#f0e5dc}
+.about h2{color:#641b2a}
+.about img{border-radius:4px}
+.contact{background:radial-gradient(circle at 50% 0%,#963448,#581725 72%);color:#fff}
+footer{background:#35101a}
+.receipt-panel{border-color:#bd9052}
+.receipt-panel h3,.receipt-total{color:#681d2d}
+.receipt-actions button{background:#681d2d}
+@media(max-width:700px){
+ header{background:#fffaf5}
+ .nav-toggle{background:#681d2d;color:#fff}
+ .hero{min-height:0;padding:48px 6% 58px}
+ .hero h1{font-size:34px;line-height:1.38}
+ .hero-image img{height:245px}
+ .section{padding:55px 5%}
+ .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .food-card{border-radius:5px}
+ .food-card img,.food-image-fallback{height:145px}
+ .food-info{padding:12px}
+ .food-info h3{font-size:16px}
+ .menu-price{font-size:16px}
+ .add-btn{background:#681d2d}
+ .order-wrap{border-radius:5px}
+ .about{padding-top:55px;padding-bottom:55px}
+}
+
 </style>
 </head>
 
