@@ -308,6 +308,9 @@ footer {
 .category-filter {border:1px solid #d8d2c4;background:#fffdf8;color:var(--green);padding:8px 15px;border-radius:20px;font:600 14px 'Hind Siliguri',sans-serif;cursor:pointer;}
 .category-filter.active,.category-filter:hover {background:var(--green);color:#fff;border-color:var(--green);}
 .no-menu-results {text-align:center;color:#777;padding:20px;grid-column:1/-1;}
+
+.receipt-panel{display:none;margin-top:20px;padding:20px;border:1px dashed #b99458;border-radius:8px;background:#fffdf8;color:#292d27}.receipt-panel h3{text-align:center;color:var(--green);margin-bottom:4px}.receipt-panel .receipt-sub{text-align:center;font-size:12px;color:#777;margin-bottom:14px}.receipt-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px;margin:12px 0}.receipt-items{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}.receipt-items th,.receipt-items td{padding:8px 4px;border-bottom:1px solid #eae6da;text-align:left}.receipt-items th:last-child,.receipt-items td:last-child{text-align:right}.receipt-total{text-align:right;font-size:19px;font-weight:800;color:var(--green);margin:12px 0}.receipt-actions{display:flex;gap:10px;flex-wrap:wrap}.receipt-actions button{border:0;border-radius:5px;padding:10px 15px;background:var(--green);color:white;font:600 14px 'Hind Siliguri',sans-serif;cursor:pointer}
+@media print{body.receipt-print-mode *{visibility:hidden!important}body.receipt-print-mode #customer-receipt,body.receipt-print-mode #customer-receipt *{visibility:visible!important}body.receipt-print-mode #customer-receipt{display:block!important;position:absolute;left:0;top:0;width:100%;margin:0;padding:12px;border:0;background:white;color:black}body.receipt-print-mode #customer-receipt .receipt-actions{display:none!important}@page{margin:10mm}}
 </style>
 </head>
 
@@ -399,6 +402,7 @@ footer {
     </form>
     <p class="order-note">শাহ আমানত রেস্টুরেন্টে Home Delivery নেই। Takeaway অথবা Dine-in অর্ডার সরাসরি রেস্টুরেন্টের অর্ডার সিস্টেমে জমা হবে। রেস্টুরেন্ট কর্তৃপক্ষ অর্ডারটি নিশ্চিত করবে।</p>
     <p class="order-status" id="order-status" aria-live="polite"></p>
+    <section class="receipt-panel" id="customer-receipt" aria-live="polite"><h3>Shah Amanat Restaurant</h3><p class="receipt-sub">শাহ আমানত রেস্টুরেন্ট · CUSTOMER ORDER RECEIPT</p><div id="receipt-content"></div><div class="receipt-actions"><button type="button" id="print-customer-receipt">Print Receipt</button></div></section>
   </div>
 </section>
 
@@ -597,6 +601,8 @@ footer {
     document.querySelectorAll('.category-filter').forEach(b => b.addEventListener('click',applyFilters));
     applyFilters();
   }
+
+  document.getElementById('print-customer-receipt').addEventListener('click',()=>{document.body.classList.add('receipt-print-mode');window.print();document.body.classList.remove('receipt-print-mode');});
   document.getElementById('clear-cart').addEventListener('click', event => {
     event.preventDefault(); event.stopImmediatePropagation(); writeCart({}); drawCart(); status.textContent = 'Cart খালি করা হয়েছে।';
   }, true);
@@ -631,8 +637,30 @@ footer {
     }
     const {data,error} = result;
     if (error) { status.textContent = 'অর্ডার পাঠানো যায়নি: ' + error.message; return; }
+    const receiptItems = Object.entries(cart).map(([id,quantity]) => ({name:menuById[id].name,price:Number(menuById[id].price),quantity}));
+    const receiptCustomer = payload.p_customer_name;
+    const receiptPhone = payload.p_customer_phone;
+    const receiptType = payload.p_order_type === 'dine_in' ? 'Dine-in' : 'Takeaway';
+    const receiptTable = payload.p_table_number || '—';
+    const receiptTotal = Number(data.total);
+    const receiptDate = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',dateStyle:'medium',timeStyle:'short'}).format(new Date());
+    const content = document.getElementById('receipt-content');
+    content.replaceChildren();
+    const meta = document.createElement('div'); meta.className='receipt-meta';
+    [[ 'Order No.',String(data.order_number)],['Date',receiptDate],['Customer',receiptCustomer],['Phone',receiptPhone],['Order Type',receiptType],['Table',receiptType==='Dine-in'?receiptTable:'—']].forEach(([k,v])=>{const cell=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';cell.append(strong,document.createTextNode(v));meta.append(cell);});
+    const table=document.createElement('table');table.className='receipt-items';
+    const thead=document.createElement('thead');const hr=document.createElement('tr');
+    ['Item','Qty','Price','Amount'].forEach(label=>{const th=document.createElement('th');th.textContent=label;hr.append(th);});thead.append(hr);table.append(thead);
+    const tbody=document.createElement('tbody');
+    receiptItems.forEach(item=>{const tr=document.createElement('tr');[item.name,String(item.quantity),'৳'+item.price.toLocaleString('en-BD'),'৳'+(item.price*item.quantity).toLocaleString('en-BD')].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});tbody.append(tr);});
+    table.append(tbody);
+    const total=document.createElement('p');total.className='receipt-total';total.textContent='Total: ৳'+receiptTotal.toLocaleString('en-BD');
+    const thanks=document.createElement('p');thanks.style.cssText='text-align:center;font-size:12px;margin-top:16px';thanks.textContent='ধন্যবাদ। আপনার অর্ডারটি রেস্টুরেন্ট কর্তৃপক্ষ নিশ্চিত করবে।';
+    content.append(meta,table,total,thanks);
+    document.getElementById('customer-receipt').style.display='block';
+    document.getElementById('customer-receipt').scrollIntoView({behavior:'smooth',block:'start'});
     writeCart({}); drawCart();
-    status.textContent = 'অর্ডার সফল! Order #' + data.order_number + ' | মোট ৳' + Number(data.total).toLocaleString('en-BD') + '। রেস্টুরেন্ট অর্ডারটি নিশ্চিত করবে।';
+    status.textContent = 'অর্ডার সফল! Order #' + data.order_number + '। রসিদ নিচে দেখুন।';
     event.target.reset();
     document.getElementById('order-type').value = 'Takeaway';
     document.getElementById('table-number').hidden = true;
