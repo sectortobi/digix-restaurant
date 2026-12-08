@@ -609,5 +609,45 @@ footer {
   loadMenu();
 })();
 </script>
+<style id="currency-bold-style">.currency-amount{font-weight:800!important}</style>
+<script id="currency-bold-script">
+(function(){
+  function boldCurrency(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[]; let node;
+    while((node=walker.nextNode())){
+      if(node.parentElement && !node.parentElement.closest('script,style,.currency-amount') && /৳/.test(node.nodeValue)) nodes.push(node);
+    }
+    nodes.forEach(function(textNode){
+      const parts=textNode.nodeValue.split(/(৳\s*[\d,]+(?:\.\d+)?|৳)/g);
+      if(parts.length<2)return;
+      const fragment=document.createDocumentFragment();
+      parts.forEach(function(part){
+        if(!part)return;
+        if(part.includes('৳')){
+          const span=document.createElement('span');
+          span.className='currency-amount';
+          span.textContent=part;
+          fragment.appendChild(span);
+        }else fragment.appendChild(document.createTextNode(part));
+      });
+      textNode.parentNode.replaceChild(fragment,textNode);
+    });
+  }
+  function start(){
+    boldCurrency(document.body);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        record.addedNodes.forEach(function(node){
+          if(node.nodeType===Node.TEXT_NODE){
+            if(node.parentElement && !node.parentElement.closest('script,style,.currency-amount') && /৳/.test(node.nodeValue)) boldCurrency(node.parentElement);
+          }else if(node.nodeType===Node.ELEMENT_NODE && !node.matches('script,style')) boldCurrency(node);
+        });
+      });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body>
 </html>
