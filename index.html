@@ -429,6 +429,12 @@ footer {
 <footer>
   © 2026 Shah Amanat Restaurant
   <br><br>
+  <strong>Staff Portal</strong>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0">
+    <a href="admin.html" style="padding:8px 14px;border:1px solid #d8d2c4;border-radius:6px;color:#fff;background:#26372a;font-weight:700">Admin Login</a>
+    <a href="pos.html" style="padding:8px 14px;border:1px solid #d8d2c4;border-radius:6px;color:#fff;background:#26372a;font-weight:700">POS</a>
+    <a href="kitchen.html" style="padding:8px 14px;border:1px solid #d8d2c4;border-radius:6px;color:#fff;background:#26372a;font-weight:700">Kitchen</a>
+  </div>
   Powered by DIGIX
 </footer>
 
@@ -473,7 +479,7 @@ footer {
   const SUPABASE_URL = 'https://mhbjcjtwblushagjlrky.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_KuL37gQmx4ElFBnku8D1-w_DGfQLzpX';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  const KEY = 'shah-amanat-cart-v1';
+  const KEY = 'shah-amanat-cart-v2';
   const readCart = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
   const writeCart = value => { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (_) {} };
   const list = document.getElementById('cart-list');
@@ -482,42 +488,65 @@ footer {
   const status = document.getElementById('order-status');
   const grid = document.getElementById('menu-grid');
   grid.innerHTML = '';
-  let menuByName = {};
+  let menuById = {};
   function drawCart() {
     const cart = readCart();
     list.innerHTML = '';
     let total = 0;
-    Object.entries(cart).forEach(([name, qty]) => {
-      total += qty;
+    let itemCount = 0;
+    Object.entries(cart).forEach(([id, qty]) => {
+      const item = menuById[id];
+      if (!item) return;
+      itemCount += qty;
+      const lineTotal = Number(item.price) * qty;
+      total += lineTotal;
       const li = document.createElement('li');
       const label = document.createElement('span');
-      label.textContent = name;
+      label.textContent = item.name + ' · ৳' + Number(item.price).toLocaleString('en-BD') + ' × ' + qty;
       const controls = document.createElement('span');
       controls.className = 'qty-controls';
       const minus = document.createElement('button');
-      minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label','Remove one ' + name);
-      minus.addEventListener('click', () => changeQty(name,-1));
+      minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label','Remove one ' + item.name);
+      minus.addEventListener('click', () => changeQty(id,-1));
       const number = document.createElement('span'); number.textContent = qty;
       const plus = document.createElement('button');
-      plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label','Add one ' + name);
-      plus.addEventListener('click', () => changeQty(name,1));
-      controls.append(minus,number,plus); li.append(label,controls); list.append(li);
+      plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label','Add one ' + item.name);
+      plus.addEventListener('click', () => changeQty(id,1));
+      controls.append(minus,number,plus);
+      const amount = document.createElement('strong');
+      amount.textContent = '৳' + lineTotal.toLocaleString('en-BD');
+      li.append(label,amount,controls); list.append(li);
     });
-    count.textContent = total;
-    empty.hidden = total > 0;
+    count.textContent = itemCount;
+    empty.hidden = itemCount > 0;
+    let totalNode = document.getElementById('cart-total');
+    if (!totalNode) {
+      totalNode = document.createElement('p');
+      totalNode.id = 'cart-total';
+      totalNode.style.cssText = 'text-align:right;font-size:19px;font-weight:800;color:var(--gold);';
+      list.after(totalNode);
+    }
+    totalNode.textContent = 'সর্বমোট: ৳' + total.toLocaleString('en-BD');
+    totalNode.hidden = itemCount === 0;
   }
-  function changeQty(name, delta) {
+  function changeQty(id, delta) {
     const cart = readCart();
-    cart[name] = (cart[name] || 0) + delta;
-    if (cart[name] <= 0) delete cart[name];
+    cart[id] = (cart[id] || 0) + delta;
+    if (cart[id] <= 0) delete cart[id];
     writeCart(cart); drawCart();
   }
   function addButton(name, id) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'add-btn'; b.textContent = 'Add to Order +';
-    b.addEventListener('click', () => { changeQty(name,1); status.textContent = name + ' Cart-এ যোগ হয়েছে।'; });
-    b.dataset.menuId = id;
-    return b;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'add-btn';
+    button.textContent = 'অর্ডারে যোগ করুন +';
+    button.addEventListener('click', () => {
+      changeQty(id,1);
+      status.textContent = name + ' Cart-এ যোগ হয়েছে। নিচে অর্ডার দেখুন।';
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    });
+    button.dataset.menuId = id;
+    return button;
   }
   function applyFilters() {
     const q = document.getElementById('menu-search').value.trim().toLowerCase();
@@ -533,7 +562,7 @@ footer {
     const {data,error} = await db.from('menu_items').select('id,name,description,price,image_url,category_id,menu_categories(name)').eq('is_available',true).order('sort_order');
     if (error || !data || !data.length) {
       console.warn('DIGIX menu load:', error?.message || 'No available menu items');
-      menuByName = {};
+      menuById = {};
       grid.innerHTML = '';
       document.getElementById('no-menu-results').hidden = false;
       document.getElementById('no-menu-results').textContent = error
@@ -544,9 +573,9 @@ footer {
       drawCart();
       return;
     }
-    menuByName = Object.fromEntries(data.map(x => [x.name,x]));
+    menuById = Object.fromEntries(data.map(x => [x.id,x]));
     const validCart = readCart();
-    Object.keys(validCart).forEach(name => { if (!menuByName[name]) delete validCart[name]; });
+    Object.keys(validCart).forEach(id => { if (!menuById[id]) delete validCart[id]; });
     writeCart(validCart);
     grid.innerHTML = '';
     data.forEach(item => {
@@ -570,7 +599,7 @@ footer {
   }, true);
   document.getElementById('order-form').addEventListener('submit', async event => {
     event.preventDefault(); event.stopImmediatePropagation();
-    if (!Object.keys(menuByName).length) {
+    if (!Object.keys(menuById).length) {
       status.textContent = 'Menu এখনো লোড হয়নি। পেজ Refresh করে আবার চেষ্টা করুন।';
       return;
     }
@@ -583,7 +612,7 @@ footer {
       p_order_type: type,
       p_table_number: type === 'dine_in' ? document.getElementById('table-number').value.trim() : null,
       p_notes: document.getElementById('customer-address').value.trim(),
-      p_items: Object.entries(cart).map(([name,quantity]) => ({menu_item_id:menuByName[name]?.id,quantity}))
+      p_items: Object.entries(cart).map(([id,quantity]) => ({menu_item_id:menuById[id]?.id,quantity}))
     };
     if (payload.p_items.some(x => !x.menu_item_id)) { status.textContent = 'Cart-এর একটি খাবার আর পাওয়া যাচ্ছে না। পেজ Refresh করুন।'; return; }
     const submit = event.submitter;
