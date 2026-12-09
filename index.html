@@ -852,7 +852,11 @@ footer{background:#35101a}
       }
       const info = document.createElement('div'); info.className = 'food-info';
       const h = document.createElement('h3'); h.textContent = item.name;
-      const p = document.createElement('p'); p.textContent = item.description || '';
+      const p = document.createElement('p');
+      const description = (item.description || '').trim();
+      const isPlaceholderDescription = /^(demo menu item for website testing|demo item|test menu item)$/i.test(description);
+      p.textContent = isPlaceholderDescription ? '' : description;
+      p.style.display = p.textContent ? '' : 'none';
       const price = document.createElement('p'); price.className = 'menu-price'; price.textContent = '৳' + Number(item.price).toLocaleString('en-BD');
       info.append(h,p,price,addButton(item.name,item.id)); card.append(media,info); grid.append(card);
     });
