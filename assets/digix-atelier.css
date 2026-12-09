@@ -807,3 +807,53 @@ body:has(#dashboard) .dx-module-card>b{color:var(--module)!important}
 body:has(#dashboard) .dx-module-card:hover{
  background:#202e3d!important;border-color:color-mix(in srgb,var(--module) 45%,#2d3b49)!important
 }
+
+
+/* DIGIX dashboard contrast pass — section surfaces and metrics gain clear identities */
+body:has(#dashboard) #dashboard>.stats .stat{
+  border-top:3px solid var(--metric-accent)!important;
+  background:var(--metric-surface)!important;
+}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(1){--metric-accent:#78a9e8;--metric-surface:#1c2b3c}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(2){--metric-accent:#e0a46f;--metric-surface:#302a28}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(3){--metric-accent:#69c2a8;--metric-surface:#1d302f}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(4){--metric-accent:#ad98df;--metric-surface:#2a293b}
+body:has(#dashboard) #dashboard>.stats .stat strong{color:var(--metric-accent)!important}
+body:has(#dashboard) .dx-overview{
+  background:linear-gradient(135deg,#182632,#1c2b35 65%,#202a34)!important;
+  border-color:#354957!important;
+}
+body:has(#dashboard) .dx-module-card:nth-child(1){background:#202f43!important;border-color:#3a526b!important}
+body:has(#dashboard) .dx-module-card:nth-child(2){background:#302c43!important;border-color:#50486a!important}
+body:has(#dashboard) .dx-module-card:nth-child(3){background:#1d3938!important;border-color:#345b55!important}
+body:has(#dashboard) .dx-module-card:nth-child(4){background:#3a3026!important;border-color:#63503b!important}
+body:has(#dashboard) .dx-module-card:nth-child(5){background:#3b2932!important;border-color:#62404c!important}
+body:has(#dashboard) .dx-module-card:nth-child(6){background:#203640!important;border-color:#3c5b66!important}
+body:has(#dashboard) .dx-module-card:nth-child(7){background:#303727!important;border-color:#4d5a3c!important}
+body:has(#dashboard) .dx-module-card:nth-child(8){background:#25344a!important;border-color:#405a7b!important}
+body:has(#dashboard) .dx-module-card:nth-child(9){background:#3b3029!important;border-color:#604b3a!important}
+body:has(#dashboard) .dx-module-card:hover{filter:brightness(1.12)}
+body:has(#dashboard) .dx-module-nav{background:#202b37!important;border-color:#3a4a58!important}
+body:has(#dashboard) .dx-module-nav .tab.active{
+  background:#d6e7df!important;color:#183a32!important;border-color:#b4d4c6!important;
+}
+body:has(#dashboard) .dx-orders-workspace{
+  background:linear-gradient(145deg,#202d3a,#1b2a36)!important;
+  border-color:#435462!important;
+}
+body:has(#dashboard) .dx-orders-workspace .dx-workspace-heading{
+  padding-bottom:15px;border-bottom:1px solid #40515d;margin-bottom:16px;
+}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(1){background:#26384b!important;border-color:#405b75!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(2){background:#3a3028!important;border-color:#64503c!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(3){background:#1d3a35!important;border-color:#356354!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(1) strong{color:#91baf0!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(2) strong{color:#e6b27f!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(3) strong{color:#83d2b5!important}
+body:has(#dashboard) .dx-orders-table thead th{background:#314657!important;color:#e0edf3!important}
+body:has(#dashboard) .dx-orders-table tbody tr{background:#202f3c!important}
+body:has(#dashboard) .dx-orders-table tbody tr:nth-child(even){background:#263746!important}
+body:has(#dashboard) .dx-orders-table tbody tr:hover{background:#304655!important}
+body:has(#dashboard) .dx-orders-table td{border-color:#3b4c5b!important}
+body:has(#dashboard) .dx-orders-table .status{background:#285342!important;color:#c2efda!important}
+body:has(#dashboard) .dx-order-detail{background:#263746!important;border-color:#4a6272!important}
