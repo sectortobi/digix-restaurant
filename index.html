@@ -828,16 +828,24 @@ footer{background:#35101a}
       const card = document.createElement('article'); card.className = 'food-card';
       card.dataset.category = cat; card.dataset.search = (item.name + ' ' + (item.description || '')).toLowerCase();
       const media = document.createElement('div'); media.className = 'food-media';
-      const img = document.createElement('img'); img.src = item.image_url || 'https://images.unsplash.com/photo-1547592180-85f173990554?w=700'; img.alt = item.name; img.loading = 'lazy';
-      img.onerror = () => {
+      const showImageFallback = (label) => {
         const fallback = document.createElement('div');
         fallback.className = 'food-image-fallback';
-        fallback.textContent = item.name + ' — ছবি পাওয়া যায়নি';
+        fallback.textContent = label;
         fallback.setAttribute('role', 'img');
         fallback.setAttribute('aria-label', item.name + ' image unavailable');
-        img.replaceWith(fallback);
+        media.replaceChildren(fallback);
       };
-      media.append(img);
+      if (item.image_url && item.image_url.trim()) {
+        const img = document.createElement('img');
+        img.src = item.image_url;
+        img.alt = item.name;
+        img.loading = 'lazy';
+        img.onerror = () => showImageFallback(item.name + ' — ছবি পাওয়া যায়নি');
+        media.append(img);
+      } else {
+        showImageFallback(item.name + ' — ছবি যোগ করা হয়নি');
+      }
       if (item.video_url) {
         const video = document.createElement('video');
         video.className = 'food-video'; video.src = item.video_url; video.muted = true;
