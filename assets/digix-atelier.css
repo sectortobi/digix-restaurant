@@ -1156,3 +1156,87 @@ body:has(#dashboard) .dx-order-metrics>div:nth-child(3) strong{color:#478b70!imp
 body:has(#dashboard) th{background:#e9f1f1!important;color:#315d66!important}
 body:has(#dashboard) td{color:#40566a!important}
 body:has(#dashboard) .status{background:#e4f2ef!important;color:#176b68!important}
+
+
+/* Shah Amanat Admin — vivid, clean, contemporary operations UI */
+body:has(#dashboard){
+  background:linear-gradient(140deg,#edf7f5 0%,#f5f3fb 48%,#fff3e9 100%)!important;
+  color:#263e50!important;
+}
+body:has(#dashboard) .wrap{max-width:1500px!important}
+body:has(#dashboard) #dashboard>.toolbar h1{font-size:30px!important;color:#203f55!important}
+body:has(#dashboard) #dashboard>.stats .stat{
+  border:1px solid #dce8e8!important;border-top:4px solid var(--metric-color,#29a69b)!important;
+  border-radius:12px!important;background:linear-gradient(145deg,#fff,#f7fbfb)!important;
+  box-shadow:0 8px 22px rgba(37,77,91,.07)!important;
+}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(1){--metric-color:#26a69a}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(2){--metric-color:#e69a52}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(3){--metric-color:#53a77a}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(4){--metric-color:#718bd2}
+body:has(#dashboard) #dashboard>.stats .stat strong{color:#29485a!important}
+body:has(#dashboard) .dx-module-nav{
+  background:#fff!important;border:1px solid #dce7e8!important;border-radius:11px!important;
+  box-shadow:0 7px 20px rgba(37,77,91,.06)!important;padding:7px!important;
+}
+body:has(#dashboard) .dx-module-nav .tab{border-radius:7px!important;color:#526b7a!important}
+body:has(#dashboard) .dx-module-nav .tab.active{background:#176b68!important;color:#fff!important;border-color:#176b68!important}
+body:has(#dashboard) .dx-overview{
+  border:1px solid #dce7e8!important;border-radius:15px!important;
+  background:linear-gradient(125deg,#ffffff 0%,#f0faf8 58%,#f7f2ff 100%)!important;
+  box-shadow:0 12px 32px rgba(37,77,91,.07)!important;
+}
+body:has(#dashboard) .dx-overview-head h2{color:#203f55!important}
+body:has(#dashboard) .dx-module-card{
+  min-height:166px!important;border-radius:11px!important;padding:16px!important;
+  border:1px solid color-mix(in srgb,var(--ops-accent) 24%,#fff)!important;
+  background:linear-gradient(145deg,#fff 0%,var(--ops-tint) 100%)!important;
+  box-shadow:0 7px 18px color-mix(in srgb,var(--ops-accent) 11%,transparent)!important;
+}
+body:has(#dashboard) .dx-module-card:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 13px 25px color-mix(in srgb,var(--ops-accent) 18%,transparent)!important;
+}
+body:has(#dashboard) .dx-module-card strong{font-size:15px!important;color:#29485a!important}
+body:has(#dashboard) .dx-module-card small{font-size:11px!important;color:#5f7180!important}
+body:has(#dashboard) .dx-module-icon{
+  width:36px!important;height:36px!important;border-radius:10px!important;
+  font-size:11px!important;font-weight:900!important;
+}
+body:has(#dashboard) .dx-orders-workspace{
+  background:#fff!important;border:1px solid #dce7e8!important;border-radius:14px!important;
+  box-shadow:0 10px 28px rgba(37,77,91,.065)!important;
+}
+body:has(#dashboard) .dx-order-metrics>div{
+  border-radius:9px!important;padding:15px!important;
+}
+body:has(#dashboard) .dx-orders-table{border-collapse:separate!important;border-spacing:0 6px!important;min-width:650px!important}
+body:has(#dashboard) .dx-orders-table thead th{
+  background:#e5f1f2!important;color:#315d66!important;border:0!important;
+}
+body:has(#dashboard) .dx-orders-table tbody tr,
+body:has(#dashboard) .dx-orders-table tbody tr:nth-child(even){
+  background:#fff!important;box-shadow:0 2px 8px rgba(38,68,83,.055)!important;
+}
+body:has(#dashboard) .dx-orders-table tbody tr:hover{background:#f0f8f7!important}
+body:has(#dashboard) .dx-orders-table tbody td{
+  background:transparent!important;color:#40566a!important;
+  border-top:1px solid #e3ebed!important;border-bottom:1px solid #e3ebed!important;
+}
+body:has(#dashboard) .dx-orders-table tbody td:first-child{
+  border-left:3px solid #28a69a!important;border-radius:8px 0 0 8px!important;
+}
+body:has(#dashboard) .dx-orders-table tbody td:last-child{
+  border-right:1px solid #e3ebed!important;border-radius:0 8px 8px 0!important;
+}
+body:has(#dashboard) .dx-orders-table .status{
+  background:#e2f4eb!important;color:#21744f!important;border-radius:5px!important;
+}
+body:has(#dashboard) .dx-order-detail{background:#f3f8fa!important;border-color:#dce8eb!important}
+body:has(#dashboard) .panel{border-radius:12px!important;box-shadow:0 8px 22px rgba(37,77,91,.05)!important}
+body:has(#dashboard) .btn{background:#176b68!important;border-color:#176b68!important;border-radius:7px!important}
+body:has(#dashboard) .btn.secondary{background:#edf5f5!important;color:#246568!important;border-color:#d5e5e5!important}
+@media(max-width:560px){
+  body:has(#dashboard) .dx-module-card{min-height:145px!important}
+  body:has(#dashboard) .dx-module-card small{font-size:10px!important}
+}
