@@ -109,7 +109,7 @@ body{background:radial-gradient(circle at 5% 0%,#e7f2f6,transparent 35%),linear-
  const body=$('receipt-items');body.replaceChildren();
  items.forEach(item=>{const row=body.insertRow();[item.name,String(item.quantity),money(item.price),money(Number(item.price)*Number(item.quantity))].forEach((value,i)=>{const cell=row.insertCell();cell.textContent=value;if(i>0)cell.className='right'})});
  const summary=$('receipt-summary');summary.replaceChildren();
- [['Subtotal',money(order.subtotal)],['Discount','− '+money(order.discount)]].forEach(([label,value])=>{const p=document.createElement('p');p.textContent=label+': '+value;p.style.textAlign='right';summary.append(p)});
+ const subtotalLine=document.createElement('p');subtotalLine.textContent='Subtotal: '+money(order.subtotal);subtotalLine.style.textAlign='right';summary.append(subtotalLine);
  $('receipt-total').textContent='TOTAL: '+money(order.total);
  $('receipt').classList.remove('hidden');
 }
@@ -168,7 +168,7 @@ async function loadPosDailyReport(){
  try{
   const range=getDhakaDayRange(date);let from=0,batch=[];
   do{
-   const {data,error}=await db.from('orders').select('id,order_number,customer_name,customer_phone,order_type,status,payment_status,payment_method,subtotal,discount,total,created_at').eq('order_source','pos').gte('created_at',range.start).lt('created_at',range.end).order('created_at',{ascending:true}).range(from,from+999);
+   const {data,error}=await db.from('orders').select('id,order_number,customer_name,customer_phone,order_type,status,payment_status,payment_method,subtotal,total,created_at').eq('order_source','pos').gte('created_at',range.start).lt('created_at',range.end).order('created_at',{ascending:true}).range(from,from+999);
    if(error)throw error;
    batch=data||[];dailyReportRows.push(...batch);from+=batch.length;
   }while(batch.length===1000);
@@ -182,8 +182,8 @@ async function loadPosDailyReport(){
 }
 function exportDailyReportCsv(){
  if(!dailyReportRows.length)return;
- const headers=['Order Number','Created At (Asia/Dhaka)','Customer','Phone','Order Type','Order Status','Payment Status','Payment Method','Subtotal','Discount','Total'];
- const cells=[headers,...dailyReportRows.map(o=>[o.order_number,new Intl.DateTimeFormat('en-GB',{dateStyle:'short',timeStyle:'medium',timeZone:'Asia/Dhaka'}).format(new Date(o.created_at)),o.customer_name,o.customer_phone,o.order_type,o.status,o.payment_status,o.payment_method,o.subtotal,o.discount,o.total])];
+ const headers=['Order Number','Created At (Asia/Dhaka)','Customer','Phone','Order Type','Order Status','Payment Status','Payment Method','Subtotal','Total'];
+ const cells=[headers,...dailyReportRows.map(o=>[o.order_number,new Intl.DateTimeFormat('en-GB',{dateStyle:'short',timeStyle:'medium',timeZone:'Asia/Dhaka'}).format(new Date(o.created_at)),o.customer_name,o.customer_phone,o.order_type,o.status,o.payment_status,o.payment_method,o.subtotal,o.total])];
  const csv='\uFEFF'+cells.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob);
  const a=document.createElement('a');a.href=url;a.download='shah-amanat-pos-report-'+$('report-date').value+'.csv';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -243,7 +243,7 @@ function renderPosHistory(){
    if(itemError){detail.textContent='Items could not be loaded: '+itemError.message;return}
    detail.replaceChildren();
    (items||[]).forEach(item=>{const row=document.createElement('div');row.className='pos-history-item';const name=document.createElement('span');name.textContent=item.item_name+' × '+item.quantity;const value=document.createElement('strong');value.textContent=money(item.line_total);row.append(name,value);detail.append(row)});
-   const total=document.createElement('div');total.className='pos-history-item pos-history-total';total.textContent='Subtotal '+money(order.subtotal)+' · Discount −'+money(order.discount)+' · Total '+money(order.total);detail.append(total);
+   const total=document.createElement('div');total.className='pos-history-item pos-history-total';total.textContent='Subtotal '+money(order.subtotal)+' · Total '+money(order.total);detail.append(total);
    detail.dataset.loaded='yes';
   };
   actions.append(detailBtn,receiptBtn);card.append(top,meta,actions,detail);list.append(card);
@@ -255,7 +255,7 @@ async function loadPosHistory(){
  if(btn){btn.disabled=true;btn.textContent='Loading...'}
  msg.textContent='Loading recent sales...';list.replaceChildren();
  try{
-  const {data,error}=await db.from('orders').select('id,order_number,customer_name,customer_phone,table_number,order_type,status,payment_status,payment_method,subtotal,discount,total,created_at').eq('order_source','pos').order('created_at',{ascending:false}).limit(20);
+  const {data,error}=await db.from('orders').select('id,order_number,customer_name,customer_phone,table_number,order_type,status,payment_status,payment_method,subtotal,total,created_at').eq('order_source','pos').order('created_at',{ascending:false}).limit(20);
   if(error)throw error;
   posHistoryRows=data||[];
   renderPosHistory();
