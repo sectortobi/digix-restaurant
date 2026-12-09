@@ -587,3 +587,195 @@ body:has(#dashboard) td{border-color:rgba(255,255,255,.09)!important;color:#eee3
  .dx-module-card small{min-height:0!important;font-size:11px!important}
  .dx-module-card>b{margin-top:3px!important;padding-top:2px!important}
 }
+
+
+/* DIGIX Admin — unified enterprise console. One surface system, one accent. */
+body:has(#dashboard){
+ --admin-bg:#111923;
+ --admin-surface:#182330;
+ --admin-surface-raised:#1d2a38;
+ --admin-border:#2b3948;
+ --admin-text:#edf2f7;
+ --admin-muted:#aab7c5;
+ --admin-accent:#86b7c9;
+ --admin-accent-strong:#b7dce6;
+ background:#111923!important;
+ color:var(--admin-text)!important;
+ font-family:Inter,'DM Sans','Hind Siliguri',sans-serif!important;
+}
+body:has(#dashboard) .top{
+ background:#151f2b!important;border-bottom:1px solid var(--admin-border)!important;
+ box-shadow:none!important;padding:13px clamp(16px,3vw,36px)!important;
+}
+body:has(#dashboard) .top .brand{color:#f2f5f8!important;font-family:Inter,'DM Sans',sans-serif!important;font-weight:800;letter-spacing:.2px}
+body:has(#dashboard) .top .brand span{color:var(--admin-accent)!important}
+body:has(#dashboard) .top .btn,
+body:has(#dashboard) .top button{
+ background:#202e3d!important;color:#dce7ee!important;border:1px solid #354657!important;
+ box-shadow:none!important;border-radius:7px!important
+}
+body:has(#dashboard) .wrap{max-width:1500px!important;padding:24px clamp(14px,2.4vw,34px)!important}
+body:has(#dashboard) #dashboard>.toolbar{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:8px 0 22px!important;margin:0 0 18px!important;
+ border:0!important;border-bottom:1px solid var(--admin-border)!important;
+}
+body:has(#dashboard) #dashboard>.toolbar h1{
+ color:var(--admin-text)!important;font:700 29px/1.2 Inter,'DM Sans',sans-serif!important;
+ letter-spacing:-.7px!important
+}
+body:has(#dashboard) #dashboard>.toolbar .muted{color:var(--admin-muted)!important}
+body:has(#dashboard) #dashboard>.stats{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:12px!important;margin:0 0 18px!important
+}
+body:has(#dashboard) #dashboard>.stats .stat{
+ min-height:100px!important;padding:17px 18px!important;
+ background:var(--admin-surface)!important;border:1px solid var(--admin-border)!important;
+ border-radius:10px!important;box-shadow:none!important;position:relative;overflow:hidden
+}
+body:has(#dashboard) #dashboard>.stats .stat:after{display:none!important}
+body:has(#dashboard) #dashboard>.stats .stat small{
+ color:var(--admin-muted)!important;font-size:11px!important;font-weight:600!important
+}
+body:has(#dashboard) #dashboard>.stats .stat strong{
+ color:var(--admin-text)!important;font:700 27px/1.2 Inter,'DM Sans',sans-serif!important
+}
+body:has(#dashboard) .dx-module-nav{
+ position:static!important;display:flex!important;flex-wrap:nowrap!important;gap:4px!important;
+ margin:0 0 18px!important;padding:5px!important;overflow-x:auto!important;
+ background:#151f2b!important;border:1px solid var(--admin-border)!important;
+ border-radius:9px!important;box-shadow:none!important;backdrop-filter:none!important;
+ scrollbar-width:none
+}
+body:has(#dashboard) .dx-module-nav::-webkit-scrollbar{display:none}
+body:has(#dashboard) .dx-module-nav .tab{
+ flex:0 0 auto!important;min-height:37px!important;padding:0 14px!important;
+ border-radius:6px!important;background:transparent!important;
+ border:1px solid transparent!important;color:#aebbc8!important;
+ font-size:12px!important;font-weight:600!important;box-shadow:none!important
+}
+body:has(#dashboard) .dx-module-nav .tab.active{
+ color:#e9f5f8!important;background:#263d4b!important;
+ border-color:#385566!important;box-shadow:none!important
+}
+body:has(#dashboard) .dx-overview{
+ min-height:0!important;padding:24px!important;margin:0 0 18px!important;
+ background:var(--admin-surface)!important;border:1px solid var(--admin-border)!important;
+ border-radius:11px!important;box-shadow:none!important;isolation:auto!important
+}
+body:has(#dashboard) .dx-overview:before,
+body:has(#dashboard) .dx-overview:after{display:none!important}
+body:has(#dashboard) .dx-overview-head{
+ align-items:flex-end!important;margin:0 0 20px!important;padding:0 0 18px!important;
+ border-bottom:1px solid var(--admin-border)!important
+}
+body:has(#dashboard) .dx-eyebrow{
+ color:var(--admin-accent)!important;font:700 10px/1.4 Inter,'DM Sans',sans-serif!important;
+ letter-spacing:1.35px!important
+}
+body:has(#dashboard) .dx-overview-head h2{
+ margin:7px 0 5px!important;color:var(--admin-text)!important;
+ font:650 clamp(24px,3vw,31px)/1.25 Inter,'DM Sans','Hind Siliguri',sans-serif!important;
+ letter-spacing:-.6px!important
+}
+body:has(#dashboard) .dx-overview-head p{color:var(--admin-muted)!important;font-size:13px!important;line-height:1.65!important}
+body:has(#dashboard) .dx-live-pill{
+ padding:7px 10px!important;border:1px solid #34505b!important;border-radius:6px!important;
+ background:#1b3039!important;color:#b8d9df!important;font-size:10px!important;white-space:nowrap
+}
+body:has(#dashboard) .dx-module-grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important
+}
+body:has(#dashboard) .dx-module-card{
+ display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;
+ grid-template-rows:auto auto auto!important;align-items:start!important;
+ column-gap:13px!important;row-gap:4px!important;min-width:0!important;min-height:0!important;
+ padding:17px!important;background:var(--admin-surface-raised)!important;
+ border:1px solid var(--admin-border)!important;border-radius:8px!important;
+ color:var(--admin-text)!important;text-align:left!important;text-decoration:none!important;
+ box-shadow:none!important;transform:none!important;transition:border-color .16s,background .16s!important
+}
+body:has(#dashboard) .dx-module-card:before{display:none!important}
+body:has(#dashboard) .dx-module-card:hover{
+ background:#223342!important;border-color:#557282!important;
+ box-shadow:none!important;transform:translateY(-1px)!important
+}
+body:has(#dashboard) .dx-module-icon{
+ grid-column:1!important;grid-row:1/4!important;
+ width:36px!important;height:36px!important;margin:1px 0 0!important;
+ display:grid!important;place-items:center!important;border-radius:7px!important;
+ background:#263e4b!important;color:var(--admin-accent-strong)!important;
+ box-shadow:none!important;font:700 10px/1 Inter,monospace!important;letter-spacing:.2px
+}
+body:has(#dashboard) .dx-module-kicker{
+ grid-column:2!important;color:#8fa4b3!important;
+ font:650 9px/1.35 Inter,'DM Sans',sans-serif!important;letter-spacing:.9px!important
+}
+body:has(#dashboard) .dx-module-card strong{
+ grid-column:2!important;color:#edf2f7!important;
+ font:650 15px/1.35 Inter,'DM Sans','Hind Siliguri',sans-serif!important;letter-spacing:-.15px!important
+}
+body:has(#dashboard) .dx-module-card small{
+ grid-column:2!important;min-height:0!important;margin-top:1px!important;
+ color:#aab7c5!important;font:400 11px/1.55 Inter,'DM Sans','Hind Siliguri',sans-serif!important
+}
+body:has(#dashboard) .dx-module-card>b{
+ grid-column:2!important;margin-top:8px!important;padding:0!important;
+ color:var(--admin-accent-strong)!important;font:600 10px/1.4 Inter,'DM Sans',sans-serif!important
+}
+body:has(#dashboard) .dx-overview-foot{
+ margin-top:19px!important;padding-top:13px!important;border-top:1px solid var(--admin-border)!important;
+ color:#8293a3!important;font-size:10px!important
+}
+body:has(#dashboard) .dx-orders-workspace,
+body:has(#dashboard) .panel{
+ background:var(--admin-surface)!important;color:var(--admin-text)!important;
+ border:1px solid var(--admin-border)!important;border-radius:10px!important;
+ box-shadow:none!important
+}
+body:has(#dashboard) .dx-orders-workspace h2,
+body:has(#dashboard) .panel h2,
+body:has(#dashboard) .panel h3{color:var(--admin-text)!important}
+body:has(#dashboard) .dx-orders-workspace p,
+body:has(#dashboard) .panel .muted{color:var(--admin-muted)!important}
+body:has(#dashboard) input,
+body:has(#dashboard) select,
+body:has(#dashboard) textarea{
+ background:#121c27!important;color:var(--admin-text)!important;
+ border:1px solid #354657!important;border-radius:6px!important;box-shadow:none!important
+}
+body:has(#dashboard) input:focus,
+body:has(#dashboard) select:focus,
+body:has(#dashboard) textarea:focus{border-color:#729daf!important;outline:2px solid rgba(134,183,201,.12)!important}
+body:has(#dashboard) button.btn,
+body:has(#dashboard) .dx-orders-workspace button{
+ border-radius:6px!important;box-shadow:none!important
+}
+body:has(#dashboard) th{background:#243544!important;color:#c5d6df!important}
+body:has(#dashboard) td{color:#d6dfe7!important;border-color:#2b3948!important}
+body:has(#dashboard) .dx-order-metrics>div{
+ background:#1d2a38!important;border:1px solid var(--admin-border)!important;border-radius:8px!important
+}
+body:has(#dashboard) .dx-order-metrics small{color:var(--admin-muted)!important}
+body:has(#dashboard) .dx-order-metrics strong{color:var(--admin-text)!important}
+body:has(#dashboard) .dx-orders-table thead th{background:#243544!important;color:#c5d6df!important}
+body:has(#dashboard) .dx-orders-table tbody tr{background:#1b2835!important}
+body:has(#dashboard) .dx-orders-table tbody td{color:#d6dfe7!important;border-color:#2b3948!important}
+body:has(#dashboard) .dx-orders-table .status{background:#234238!important;color:#b6dfce!important}
+body:has(#dashboard) .dx-order-detail{background:#1b2936!important;border-color:#344958!important}
+@media(max-width:900px){
+ body:has(#dashboard) .dx-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:has(#dashboard) #dashboard>.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ body:has(#dashboard) .wrap{padding:15px 11px!important}
+ body:has(#dashboard) #dashboard>.toolbar h1{font-size:25px!important}
+ body:has(#dashboard) .dx-overview{padding:17px 13px!important}
+ body:has(#dashboard) .dx-overview-head{display:block!important}
+ body:has(#dashboard) .dx-live-pill{display:inline-flex;margin-top:10px}
+ body:has(#dashboard) .dx-module-grid{grid-template-columns:1fr!important;gap:8px!important}
+ body:has(#dashboard) .dx-module-card{padding:14px!important}
+ body:has(#dashboard) .dx-order-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ body:has(#dashboard) .dx-order-metrics>div{padding:10px 8px!important}
+}
