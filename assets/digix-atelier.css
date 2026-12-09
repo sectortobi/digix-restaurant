@@ -857,3 +857,19 @@ body:has(#dashboard) .dx-orders-table tbody tr:hover{background:#304655!importan
 body:has(#dashboard) .dx-orders-table td{border-color:#3b4c5b!important}
 body:has(#dashboard) .dx-orders-table .status{background:#285342!important;color:#c2efda!important}
 body:has(#dashboard) .dx-order-detail{background:#263746!important;border-color:#4a6272!important}
+
+
+/* Customer menu: readable two-column mobile cards */
+@media (max-width:700px){
+  body .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+  body .food-card{min-width:0!important}
+  body .food-card img,body .food-image-fallback{height:clamp(125px,34vw,175px)!important}
+  body .food-info{padding:12px!important}
+  body .food-info h3{font-size:16px!important;line-height:1.35!important}
+  body .food-info p{font-size:12px!important;line-height:1.5!important}
+  body .food-card .add-btn{width:100%!important;white-space:normal!important;min-height:40px!important}
+}
+@media (max-width:360px){
+  body .menu-grid{grid-template-columns:1fr!important}
+  body .food-card img,body .food-image-fallback{height:190px!important}
+}
