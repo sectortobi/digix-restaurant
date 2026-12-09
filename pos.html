@@ -100,7 +100,20 @@ body{background:radial-gradient(circle at 5% 0%,#e7f2f6,transparent 35%),linear-
  <div id="history-list" class="pos-history-list"></div>
 </section>
 <section id="receipt" class="receipt hidden"><h2>SHAH AMANAT RESTAURANT</h2><p>শাহ আমানত রেস্টুরেন্ট</p><p>POS SALES RECEIPT</p><hr><div id="receipt-meta" class="receipt-meta"></div><table><thead><tr><th>Item</th><th class="right">Qty</th><th class="right">Price</th><th class="right">Amount</th></tr></thead><tbody id="receipt-items"></tbody></table><div id="receipt-summary"></div><div id="receipt-total" class="receipt-total"></div><p style="margin-top:18px">Thank you. Visit again!</p><div class="receipt-actions"><button id="print-receipt" type="button">Print Receipt</button><button id="new-sale" type="button">New Sale</button></div></section></section></main><script>
-(()=>{const db=supabase.createClient('https://mhbjcjtwblushagjlrky.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1oYmpjanR3Ymx1c2hhZ2pscmt5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NDExNDcsImV4cCI6MjExMTAxNzE0N30.6PyULYLlYq1vl2okYBO49IAH7tEkeWUoTqjZoU9bRmY');const $=x=>document.getElementById(x);let menu=[],categories=[],cart={},tables=[];const money=n=>'৳'+Number(n).toLocaleString('en-BD');function saleItemsSubtotal(){return Object.entries(cart).reduce((sum,[id,qty])=>{const item=menu.find(m=>m.id===id);return sum+(item?Number(item.price)*qty:0)},0)}function renderReceipt(order,items,details){const meta=$('receipt-meta');meta.replaceChildren();const fields=[['Receipt','Order #'+order.order_number],['Date',new Intl.DateTimeFormat('en-BD',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Dhaka'}).format(new Date())],['Customer',details.name],['Phone',details.phone||'—'],['Order type',details.type==='dine_in'?'Dine-in':'Takeaway'],['Table',details.type==='dine_in'?details.table:'—'],['Payment','Cash · Paid']];fields.forEach(([label,value])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=label+': ';d.append(b,document.createTextNode(value));meta.append(d)});const body=$('receipt-items');body.replaceChildren();items.forEach(item=>{const row=body.insertRow();[item.name,String(item.quantity),money(item.price),money(item.price*item.quantity)].forEach((value,i)=>{const cell=row.insertCell();cell.textContent=value;if(i>0)cell.className='right'})});const summary=$('receipt-summary');summary.replaceChildren();[['Subtotal',money(order.subtotal)],['Discount','− '+money(order.discount)]].forEach(([label,value])=>{const p=document.createElement('p');p.textContent=label+': '+value;p.style.textAlign='right';summary.append(p)});$('receipt-total').textContent='TOTAL: '+money(order.total);$('receipt').classList.remove('hidden');}
+(()=>{const db=supabase.createClient('https://mhbjcjtwblushagjlrky.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1oYmpjanR3Ymx1c2hhZ2pscmt5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NDExNDcsImV4cCI6MjExMTAxNzE0N30.6PyULYLlYq1vl2okYBO49IAH7tEkeWUoTqjZoU9bRmY');const $=x=>document.getElementById(x);let menu=[],categories=[],cart={},tables=[];const money=n=>'৳'+Number(n).toLocaleString('en-BD');function saleItemsSubtotal(){return Object.entries(cart).reduce((sum,[id,qty])=>{const item=menu.find(m=>m.id===id);return sum+(item?Number(item.price)*qty:0)},0)}function renderReceipt(order,items,details){
+ const meta=$('receipt-meta');meta.replaceChildren();
+ const receiptDate=order.created_at?new Date(order.created_at):new Date();
+ const payMethod=String(order.payment_method||'cash').replace(/_/g,' ').replace(/\b\w/g,ch=>ch.toUpperCase());
+ const payStatus=String(order.payment_status||'paid').replace(/_/g,' ').replace(/\b\w/g,ch=>ch.toUpperCase());
+ const fields=[['Receipt','Order #'+order.order_number],['Date',new Intl.DateTimeFormat('en-BD',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Dhaka'}).format(receiptDate)],['Customer',details.name||'Walk-in customer'],['Phone',details.phone||'—'],['Order type',details.type==='dine_in'?'Dine-in':'Takeaway'],['Table',details.type==='dine_in'?(details.table||order.table_number||'—'):'—'],['Payment',payMethod+' · '+payStatus]];
+ fields.forEach(([label,value])=>{const d=document.createElement('div');const strong=document.createElement('b');strong.textContent=label+': ';d.append(strong,document.createTextNode(value));meta.append(d)});
+ const body=$('receipt-items');body.replaceChildren();
+ items.forEach(item=>{const row=body.insertRow();[item.name,String(item.quantity),money(item.price),money(Number(item.price)*Number(item.quantity))].forEach((value,i)=>{const cell=row.insertCell();cell.textContent=value;if(i>0)cell.className='right'})});
+ const summary=$('receipt-summary');summary.replaceChildren();
+ [['Subtotal',money(order.subtotal)],['Discount','− '+money(order.discount)]].forEach(([label,value])=>{const p=document.createElement('p');p.textContent=label+': '+value;p.style.textAlign='right';summary.append(p)});
+ $('receipt-total').textContent='TOTAL: '+money(order.total);
+ $('receipt').classList.remove('hidden');
+}
 
 let dailyReportRows=[];
 function getDhakaDateString(){
@@ -207,6 +220,20 @@ function renderPosHistory(){
   meta.append(type,status,customer);
   const actions=document.createElement('div');actions.className='pos-history-actions';
   const detailBtn=document.createElement('button');detailBtn.type='button';detailBtn.className='pos-ghost';detailBtn.textContent='View items';
+  const receiptBtn=document.createElement('button');receiptBtn.type='button';receiptBtn.className='pos-receipt-btn';receiptBtn.textContent='View / Print Receipt';
+  receiptBtn.onclick=async()=>{
+   receiptBtn.disabled=true;receiptBtn.textContent='Loading receipt...';
+   try{
+    const {data:items,error}=await db.from('order_items').select('item_name,quantity,unit_price,line_total').eq('order_id',order.id).order('created_at');
+    if(error)throw error;
+    if(!items||!items.length)throw new Error('এই অর্ডারের item পাওয়া যায়নি।');
+    const receiptItems=items.map(item=>({name:item.item_name,price:Number(item.unit_price),quantity:Number(item.quantity)}));
+    renderReceipt(order,receiptItems,{name:order.customer_name||'Walk-in customer',phone:order.customer_phone||'',type:order.order_type,table:order.table_number||''});
+    $('receipt').scrollIntoView({behavior:'smooth',block:'start'});
+    $('msg').textContent='Order #'+order.order_number+' receipt loaded. এখন Print Receipt চাপুন।';
+   }catch(err){$('history-message').textContent='Receipt could not be loaded: '+(err.message||'Unknown error')}
+   finally{receiptBtn.disabled=false;receiptBtn.textContent='View / Print Receipt'}
+  };
   const detail=document.createElement('div');detail.className='pos-history-detail hidden';
   detailBtn.onclick=async()=>{
    if(!detail.classList.contains('hidden')){detail.classList.add('hidden');detailBtn.textContent='View items';return}
@@ -220,7 +247,7 @@ function renderPosHistory(){
    const total=document.createElement('div');total.className='pos-history-item pos-history-total';total.textContent='Subtotal '+money(order.subtotal)+' · Discount −'+money(order.discount)+' · Total '+money(order.total);detail.append(total);
    detail.dataset.loaded='yes';
   };
-  actions.append(detailBtn);card.append(top,meta,actions,detail);list.append(card);
+  actions.append(detailBtn,receiptBtn);card.append(top,meta,actions,detail);list.append(card);
  });
 }
 async function loadPosHistory(){
@@ -229,7 +256,7 @@ async function loadPosHistory(){
  if(btn){btn.disabled=true;btn.textContent='Loading...'}
  msg.textContent='Loading recent sales...';list.replaceChildren();
  try{
-  const {data,error}=await db.from('orders').select('id,order_number,customer_name,order_type,status,payment_status,payment_method,subtotal,discount,total,created_at').eq('order_source','pos').order('created_at',{ascending:false}).limit(20);
+  const {data,error}=await db.from('orders').select('id,order_number,customer_name,customer_phone,table_number,order_type,status,payment_status,payment_method,subtotal,discount,total,created_at').eq('order_source','pos').order('created_at',{ascending:false}).limit(20);
   if(error)throw error;
   posHistoryRows=data||[];
   renderPosHistory();
@@ -451,5 +478,12 @@ body{background:#f4f1eb!important;color:#26352f!important}
  .pos-report-breakdown{gap:6px}
 }
 @media(max-width:380px){.pos-daily-actions button{flex:1}}
+</style>
+
+<style id="pos-reprint-receipt-v1">
+.pos-history-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pos-history-actions .pos-receipt-btn{padding:7px 11px;font-size:12px;background:#174b3c!important;color:#fff!important;border:1px solid #174b3c!important;font-weight:800!important}
+.pos-history-actions .pos-receipt-btn:disabled{opacity:.6}
+#receipt{scroll-margin-top:18px}
 </style>
 </body></html>
