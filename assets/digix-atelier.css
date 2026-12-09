@@ -342,3 +342,43 @@ body:has(#dashboard) td{border-color:rgba(255,255,255,.09)!important;color:#eee3
 @media(prefers-reduced-motion:no-preference){
   .dx-module-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease!important}
 }
+
+
+/* Orders Intelligence Workspace */
+.dx-orders-workspace{overflow:hidden}
+.dx-workspace-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.dx-workspace-heading h2{font-size:clamp(26px,3vw,36px)!important;margin:7px 0 4px!important;letter-spacing:-.7px}
+.dx-workspace-heading p{margin:0;max-width:620px}
+.dx-order-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.dx-order-metrics>div{padding:17px 19px;border:1px solid rgba(229,177,104,.19);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))}
+.dx-order-metrics small{display:block;color:#c6b8b5;font-size:11px;font-weight:700}
+.dx-order-metrics strong{display:block;margin-top:7px;color:#f4c77f;font-size:25px;font-weight:900}
+.dx-order-filters{display:grid;grid-template-columns:minmax(180px,1fr) 190px 170px;gap:10px;margin:18px 0}
+.dx-order-filters input,.dx-order-filters select{min-width:0;width:100%;min-height:45px;border-radius:12px!important}
+.dx-orders-table{min-width:760px;border-collapse:separate!important;border-spacing:0 7px!important}
+.dx-orders-table thead th{background:rgba(239,190,119,.12)!important;color:#f2c982!important;border:0!important;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.dx-orders-table tbody tr{background:rgba(255,255,255,.045);transition:background .2s}
+.dx-orders-table tbody tr:hover{background:rgba(226,171,99,.10)}
+.dx-orders-table tbody td{border-top:1px solid rgba(255,255,255,.07)!important;border-bottom:1px solid rgba(255,255,255,.07)!important;color:#f2e8df!important;vertical-align:middle}
+.dx-orders-table tbody td:first-child{border-left:1px solid rgba(255,255,255,.07)!important;border-radius:11px 0 0 11px}
+.dx-orders-table tbody td:last-child{border-right:1px solid rgba(255,255,255,.07)!important;border-radius:0 11px 11px 0}
+.dx-orders-table small{color:#bcaeb2}
+.dx-orders-table .status{background:rgba(116,170,132,.16)!important;color:#bce4c4!important}
+.dx-orders-table select{max-width:125px;padding:8px!important;font-size:11px}
+.dx-detail-button{white-space:nowrap;font-size:11px!important;padding:8px 10px!important}
+.dx-order-detail{margin-top:24px;padding:22px;border:1px solid rgba(236,183,105,.30);border-radius:19px;background:linear-gradient(145deg,rgba(226,171,99,.10),rgba(255,255,255,.035));scroll-margin-top:20px}
+.dx-order-detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.dx-order-detail-head h3{margin:5px 0 0;color:#fff0db;font-size:24px}
+.dx-order-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.dx-order-fact{padding:13px;border-radius:12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);min-width:0}
+.dx-order-fact small{display:block;color:#c4b5b8;font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+.dx-order-fact strong{display:block;margin-top:6px;color:#f5d29b;font-size:13px;overflow-wrap:anywhere}
+.dx-order-detail h4{color:#fff0db;margin:20px 0 10px}
+.dx-order-items{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:0 14px}
+.dx-order-item{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#eee3d9}
+.dx-order-item:last-child{border-bottom:0}
+.dx-order-item strong{color:#f3c47e;white-space:nowrap}
+.dx-order-empty{padding:18px;text-align:center;color:#d5bd9d}
+.dx-orders-table tr[hidden]{display:none!important}
+@media(max-width:720px){.dx-workspace-heading{align-items:flex-start}.dx-order-filters{grid-template-columns:1fr 1fr}.dx-order-filters input{grid-column:1/-1}.dx-order-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dx-order-metrics>div{padding:13px}.dx-order-metrics strong{font-size:21px}}
+@media(max-width:420px){.dx-order-filters{grid-template-columns:1fr}.dx-order-filters input{grid-column:auto}.dx-order-detail{padding:14px}.dx-order-detail-head{align-items:flex-start}.dx-order-detail-head h3{font-size:20px}}
