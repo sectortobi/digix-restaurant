@@ -123,7 +123,49 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#c58b3d;box-sh
   $('orders-load-more').hidden=data.length<100;$('orders-load-more').disabled=false;applyOrderFilters();
  }
  async function loadCategories(){const {data,error}=await db.from('menu_categories').select('id,name').eq('is_active',true).order('sort_order');if(error){say(error.message);return;}categories=data||[];$('menu-category').innerHTML='';categories.forEach(c=>{const op=document.createElement('option');op.value=c.id;op.textContent=c.name;$('menu-category').append(op);});}
- async function loadMenu(){const {data,error}=await db.from('menu_items').select('id,name,description,price,image_url,video_url,is_available,menu_categories(name)').order('sort_order');if(error){$('menu-table').textContent=error.message;return;}const t=document.createElement('table');t.innerHTML='<thead><tr><th>Food</th><th>Category</th><th>Price</th><th>Video</th><th>Available</th><th>Action</th></tr></thead>';const b=document.createElement('tbody');(data||[]).forEach(x=>{const tr=document.createElement('tr');tr.innerHTML='<td></td><td></td><td>৳'+x.price+'</td><td></td><td>'+ (x.is_available?'Yes':'No')+'</td><td></td>';tr.children[0].textContent=x.name;tr.children[1].textContent=x.menu_categories?.name||'-';tr.children[3].textContent=x.video_url?'যুক্ত আছে':'নেই';const edit=document.createElement('button');edit.className='btn secondary';edit.textContent='Edit';edit.onclick=()=>{$('menu-id').value=x.id;$('menu-name').value=x.name;$('menu-price').value=x.price;$('menu-description').value=x.description||'';$('menu-image').value=x.image_url||'';$('menu-video').value=x.video_url||'';$('menu-category').value=categories.find(c=>c.name===x.menu_categories?.name)?.id||'';};const toggle=document.createElement('button');toggle.className='btn secondary';toggle.textContent=x.is_available?'Hide':'Show';toggle.onclick=async()=>{toggle.disabled=true;const {error:updateError}=await db.from('menu_items').update({is_available:!x.is_available}).eq('id',x.id);if(updateError){say('Menu availability update failed: '+updateError.message);toggle.disabled=false;return;}say(x.name+(x.is_available?' hidden from':' shown on')+' public menu.');await loadMenu();};tr.children[4].append(edit,toggle);b.append(tr);});t.append(b);$('menu-table').replaceChildren(t);await loadStats();}
+ async function loadMenu(){
+  const host=$('menu-table');host.textContent='Menu data loading…';
+  const {data,error}=await db.from('menu_items').select('id,name,description,price,image_url,video_url,is_available,menu_categories(name)').order('sort_order');
+  if(error){host.textContent='Menu load failed: '+error.message;return;}
+  const rows=data||[];
+  const wrap=document.createElement('div');
+  const summary=document.createElement('div');summary.className='stats';summary.style.margin='0 0 14px';
+  const total=rows.length,available=rows.filter(x=>x.is_available).length,hidden=total-available;
+  [['Total items',total],['Available',available],['Hidden',hidden]].forEach(([label,value])=>{const card=document.createElement('div');card.className='stat';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=value;card.append(small,strong);summary.append(card);});
+  wrap.append(summary);
+  const filters=document.createElement('div');filters.className='formgrid';filters.style.margin='0 0 14px';
+  const search=document.createElement('input');search.type='search';search.placeholder='খাবারের নাম দিয়ে খুঁজুন…';search.setAttribute('aria-label','Search menu items');
+  const category=document.createElement('select');category.setAttribute('aria-label','Filter by category');
+  const all=document.createElement('option');all.value='all';all.textContent='সব Category';category.append(all);
+  [...new Set(rows.map(x=>x.menu_categories?.name).filter(Boolean))].sort().forEach(name=>{const op=document.createElement('option');op.value=name;op.textContent=name;category.append(op);});
+  const availability=document.createElement('select');availability.setAttribute('aria-label','Filter by availability');
+  [['all','সব Status'],['available','Available'],['hidden','Hidden']].forEach(([value,label])=>{const op=document.createElement('option');op.value=value;op.textContent=label;availability.append(op);});
+  filters.append(search,category,availability);wrap.append(filters);
+  const result=document.createElement('p');result.className='muted';result.style.margin='0 0 8px';wrap.append(result);
+  const tableHost=document.createElement('div');wrap.append(tableHost);
+  function render(){
+   const q=search.value.trim().toLocaleLowerCase(),cat=category.value,state=availability.value;
+   const filtered=rows.filter(x=>(!q||x.name.toLocaleLowerCase().includes(q))&&(cat==='all'||x.menu_categories?.name===cat)&&(state==='all'||(state==='available'?x.is_available:!x.is_available)));
+   result.textContent=filtered.length+'টি খাবার দেখানো হচ্ছে';
+   const table=document.createElement('table');table.innerHTML='<thead><tr><th>Food</th><th>Category</th><th>Price</th><th>Media</th><th>Status</th><th>Action</th></tr></thead>';
+   const body=document.createElement('tbody');
+   filtered.forEach(x=>{
+    const tr=document.createElement('tr');const food=tr.insertCell();food.textContent=x.name;
+    tr.insertCell().textContent=x.menu_categories?.name||'-';
+    tr.insertCell().textContent='৳'+Number(x.price).toLocaleString('en-BD');
+    tr.insertCell().textContent=(x.image_url?'ছবি':'ছবি নেই')+' · '+(x.video_url?'ভিডিও':'ভিডিও নেই');
+    const status=tr.insertCell();status.textContent=x.is_available?'Available':'Hidden';status.style.fontWeight='700';status.style.color=x.is_available?'#28734b':'#a33';
+    const actions=tr.insertCell();
+    const edit=document.createElement('button');edit.type='button';edit.className='btn secondary';edit.textContent='Edit';edit.onclick=()=>{$('menu-id').value=x.id;$('menu-name').value=x.name;$('menu-price').value=x.price;$('menu-description').value=x.description||'';$('menu-image').value=x.image_url||'';$('menu-video').value=x.video_url||'';$('menu-category').value=categories.find(c=>c.name===x.menu_categories?.name)?.id||'';$('menu-form').scrollIntoView({behavior:'smooth',block:'center'});};
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='btn secondary';toggle.textContent=x.is_available?'Hide':'Show';
+    toggle.onclick=async()=>{toggle.disabled=true;const {error:updateError}=await db.from('menu_items').update({is_available:!x.is_available}).eq('id',x.id);if(updateError){say('Menu availability update failed: '+updateError.message);toggle.disabled=false;return;}say(x.name+(x.is_available?' hidden from':' shown on')+' public menu.');await loadMenu();};
+    actions.append(edit,toggle);body.append(tr);
+   });
+   if(!filtered.length){const tr=document.createElement('tr'),td=tr.insertCell();td.colSpan=6;td.textContent='কোনো Menu item পাওয়া যায়নি।';body.append(tr);}
+   table.append(body);tableHost.replaceChildren(table);
+  }
+  search.addEventListener('input',render);category.addEventListener('change',render);availability.addEventListener('change',render);render();host.replaceChildren(wrap);await loadStats();
+ }
  $('menu-form').onsubmit=async e=>{e.preventDefault();const form=$('menu-form'),submit=form.querySelector('button:not([type]),button[type="submit"]'),id=$('menu-id').value;const item={name:$('menu-name').value.trim(),price:Number($('menu-price').value),description:$('menu-description').value.trim(),category_id:$('menu-category').value||null,image_url:$('menu-image').value.trim()||null,video_url:$('menu-video').value.trim()||null};if(!item.name||!Number.isFinite(item.price)||item.price<=0){say('খাবারের নাম এবং শূন্যের বেশি সঠিক দাম দিন।');return;}if(!item.category_id){say('একটি category নির্বাচন করুন।');return;}if(submit){submit.disabled=true;submit.textContent='Saving...';}try{const q=id?db.from('menu_items').update(item).eq('id',id):db.from('menu_items').insert(item);const {error}=await q;if(error){say('Menu save failed: '+error.message);return;}$('menu-form').reset();$('menu-id').value='';$('menu-image').value='';$('menu-video').value='';say('Menu item saved successfully.');await loadMenu();}catch(err){say('Menu save failed. Check your connection and try again.');}finally{if(submit){submit.disabled=false;submit.textContent='Save Menu Item';}}};
  $('menu-reset').onclick=()=>{$('menu-form').reset();$('menu-id').value='';$('menu-image').value='';$('menu-video').value='';};$('refresh-menu').onclick=async()=>{await loadCategories();await loadMenu();};
  $('bulk-menu-save').onclick=async()=>{const box=$('bulk-menu'),msg=$('bulk-menu-msg'),button=$('bulk-menu-save');const lines=box.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length){msg.textContent='আগে menu items লিখুন।';return;}const rows=[];for(let i=0;i<lines.length;i++){const parts=lines[i].split('|').map(x=>x.trim());const name=parts[0],price=Number(parts[1]),cat=parts[2]||categories[0]?.name,description=parts[3]||'';const category=categories.find(x=>x.name.toLowerCase()===String(cat).toLowerCase());if(!name||!parts[1]||!Number.isFinite(price)||price<=0||!category){msg.textContent=`লাইন ${i+1} ভুল: নাম | শূন্যের বেশি দাম | Biryani/Grill/Others দিন।`;return;}rows.push({name,price,category_id:category.id,description});}button.disabled=true;button.textContent='Adding...';msg.textContent='Saving menu items...';try{const {error}=await db.from('menu_items').insert(rows);if(error){msg.textContent='Save failed: '+error.message;return;}box.value='';msg.textContent=`${rows.length}টি menu item যোগ হয়েছে।`;await loadMenu();}catch(err){msg.textContent='Save failed. ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';}finally{button.disabled=false;button.textContent='Add All Items';}};
