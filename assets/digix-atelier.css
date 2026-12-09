@@ -1100,3 +1100,59 @@ body:has(#dashboard) #dashboard>.stats .stat:nth-child(4) strong{color:#71829a!i
 body:has(#dashboard) .dx-order-metrics>div:nth-child(1){background:#edf2f4!important;border-color:#dce6e9!important}
 body:has(#dashboard) .dx-order-metrics>div:nth-child(2){background:#f7f1e7!important;border-color:#eadfce!important}
 body:has(#dashboard) .dx-order-metrics>div:nth-child(3){background:#eff3ed!important;border-color:#dfe8dc!important}
+
+
+/* Shah Amanat Admin — modern petrol & mineral palette */
+body:has(#dashboard){
+  --ops-ink:#34465a;--ops-muted:#718094;--ops-line:#dce5e8;
+  --ops-green:#176b68;--ops-green-soft:#e4f2ef;
+  color:var(--ops-ink)!important;
+  background:
+    radial-gradient(ellipse at 6% 0%,rgba(73,159,151,.13),transparent 32%),
+    radial-gradient(ellipse at 96% 12%,rgba(217,150,104,.12),transparent 29%),
+    linear-gradient(145deg,#f3f7f6 0%,#eef3f4 55%,#f6f1eb 100%)!important;
+}
+body:has(#dashboard) #dashboard>.toolbar h1,
+body:has(#dashboard) .dx-overview-head h2,
+body:has(#dashboard) .panel h2,
+body:has(#dashboard) .panel h3,
+body:has(#dashboard) .dx-orders-workspace h2{color:#29485a!important}
+body:has(#dashboard) .top .brand{color:#245363!important}
+body:has(#dashboard) .top .brand span{color:#c47d50!important}
+body:has(#dashboard) .top .btn,body:has(#dashboard) .top button{
+  color:#245363!important;border-color:#cbdadd!important;background:#f7fbfb!important
+}
+body:has(#dashboard) .btn{
+  background:#176b68!important;border-color:#176b68!important;color:#fff!important
+}
+body:has(#dashboard) .btn.secondary{
+  background:#e8f1f1!important;border-color:#cddfdf!important;color:#246568!important
+}
+body:has(#dashboard) .dx-module-nav .tab.active{
+  background:#dff0ed!important;border-color:#c3e0db!important;color:#176b68!important
+}
+body:has(#dashboard) .dx-module-card strong{color:#29485a!important}
+body:has(#dashboard) .dx-module-card small{color:#718094!important}
+body:has(#dashboard) .dx-module-card:nth-child(1){--ops-accent:#278b86;--ops-tint:#e6f3f1}
+body:has(#dashboard) .dx-module-card:nth-child(2){--ops-accent:#8b70b0;--ops-tint:#f0ebf7}
+body:has(#dashboard) .dx-module-card:nth-child(3){--ops-accent:#478b70;--ops-tint:#eaf3ed}
+body:has(#dashboard) .dx-module-card:nth-child(4){--ops-accent:#bd8547;--ops-tint:#f7f0e5}
+body:has(#dashboard) .dx-module-card:nth-child(5){--ops-accent:#b66c78;--ops-tint:#f7ecee}
+body:has(#dashboard) .dx-module-card:nth-child(6){--ops-accent:#4e83a2;--ops-tint:#eaf1f6}
+body:has(#dashboard) .dx-module-card:nth-child(7){--ops-accent:#81864d;--ops-tint:#f1f2e8}
+body:has(#dashboard) .dx-module-card:nth-child(8){--ops-accent:#627da9;--ops-tint:#edf0f7}
+body:has(#dashboard) .dx-module-card:nth-child(9){--ops-accent:#bd7652;--ops-tint:#f7eee8}
+body:has(#dashboard) #dashboard>.stats .stat strong{color:#246568!important}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(1){border-top-color:#278b86!important}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(2){border-top-color:#bd8547!important}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(3){border-top-color:#478b70!important}
+body:has(#dashboard) #dashboard>.stats .stat:nth-child(4){border-top-color:#627da9!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(1){background:#eaf1f6!important;border-color:#d7e3eb!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(2){background:#f7f0e5!important;border-color:#eadfce!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(3){background:#eaf3ed!important;border-color:#d9e8dd!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(1) strong{color:#4e83a2!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(2) strong{color:#bd8547!important}
+body:has(#dashboard) .dx-order-metrics>div:nth-child(3) strong{color:#478b70!important}
+body:has(#dashboard) th{background:#e9f1f1!important;color:#315d66!important}
+body:has(#dashboard) td{color:#40566a!important}
+body:has(#dashboard) .status{background:#e4f2ef!important;color:#176b68!important}
