@@ -571,7 +571,7 @@ footer{background:#35101a}
         <option value="Takeaway">Takeaway / নিজে নিয়ে যাব</option>
         <option value="Dine-in">Dine-in / রেস্টুরেন্টে খাব</option>
       </select>
-      <input id="table-number" type="text" placeholder="Table number (শুধু Dine-in হলে)">
+      <select id="table-number" aria-label="Dine-in table"><option value="">টেবিল নির্বাচন করুন</option></select>
       <textarea id="customer-address" placeholder="বিশেষ নির্দেশনা (ঐচ্ছিক)"></textarea>
       <button class="button" type="submit">অর্ডার পাঠান</button>
     </form>
@@ -669,10 +669,42 @@ footer{background:#35101a}
   const qrBanner = document.getElementById('qr-table-banner');
   const tableInput = document.getElementById('table-number');
   const orderTypeInput = document.getElementById('order-type');
+  let availableTableNumbers = new Set();
+  let tablesLoaded = false;
+  async function refreshAvailableTables() {
+    const selected = tableInput.value;
+    const {data,error} = await db.from('dining_tables').select('table_number,status').eq('status','available').order('table_number');
+    if (error) { tablesLoaded = false; throw error; }
+    availableTableNumbers = new Set((data || []).map(t => String(t.table_number)));
+    tableInput.replaceChildren();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = availableTableNumbers.size ? 'টেবিল নির্বাচন করুন' : 'এখন কোনো টেবিল খালি নেই';
+    tableInput.append(placeholder);
+    (data || []).forEach(t => {
+      const option = document.createElement('option');
+      option.value = String(t.table_number);
+      option.textContent = 'Table ' + t.table_number;
+      tableInput.append(option);
+    });
+    if (availableTableNumbers.has(selected)) tableInput.value = selected;
+    tablesLoaded = true;
+  }
+  try { await refreshAvailableTables(); }
+  catch (error) { document.getElementById('order-status').textContent = 'টেবিলের তথ্য লোড হয়নি। পরে Refresh করে চেষ্টা করুন।'; }
   if (qrTable && /^[A-Za-z0-9-]{1,12}$/.test(qrTable)) {
     orderTypeInput.value = 'Dine-in';
     orderTypeInput.disabled = true;
-    tableInput.value = qrTable;
+    if (availableTableNumbers.has(qrTable)) tableInput.value = qrTable;
+    else {
+      const unavailable = document.createElement('option');
+      unavailable.value = qrTable;
+      unavailable.textContent = 'Table ' + qrTable + ' এখন বন্ধ বা দখলকৃত';
+      tableInput.append(unavailable);
+      tableInput.value = qrTable;
+      tableInput.disabled = true;
+      document.getElementById('order-status').textContent = 'এই টেবিলটি বর্তমানে অর্ডারের জন্য উপলভ্য নয়। রেস্টুরেন্ট কর্মীর সাহায্য নিন।';
+    }
     tableInput.hidden = false;
     tableInput.required = true;
     tableInput.readOnly = true;
@@ -841,6 +873,15 @@ footer{background:#35101a}
     const cart = readCart();
     if (!Object.keys(cart).length) { status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।'; return; }
     const type = document.getElementById('order-type').value === 'Dine-in' ? 'dine_in' : 'takeaway';
+    if (type === 'dine_in') {
+      try { await refreshAvailableTables(); }
+      catch (error) { status.textContent = 'টেবিলের অবস্থা যাচাই করা যায়নি। আবার চেষ্টা করুন।'; return; }
+      const chosenTable = tableInput.value.trim();
+      if (!chosenTable || !availableTableNumbers.has(chosenTable)) {
+        status.textContent = 'এই টেবিলটি এখন খালি নেই বা বন্ধ। অন্য টেবিল নির্বাচন করুন।';
+        return;
+      }
+    }
     const payload = {
       p_customer_name: document.getElementById('customer-name').value.trim(),
       p_customer_phone: document.getElementById('customer-phone').value.trim(),
