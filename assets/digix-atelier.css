@@ -448,3 +448,40 @@ body:has(#dashboard) td{border-color:rgba(255,255,255,.09)!important;color:#eee3
  .dx-order-metrics strong{font-size:17px!important}
  .dx-orders-workspace{padding:15px 11px!important}
 }
+
+
+/* Harmonized module palette — amethyst / glacier / jade */
+.dx-module-card{
+ background:linear-gradient(145deg,rgba(77,79,119,.52),rgba(39,43,65,.78))!important;
+ border:1px solid rgba(184,190,235,.20)!important;
+ box-shadow:0 12px 30px rgba(5,7,18,.20),inset 0 1px rgba(255,255,255,.07)!important;
+ color:#f3f2ff!important;
+}
+.dx-module-card:nth-child(3n+1){background:linear-gradient(145deg,rgba(76,82,132,.58),rgba(39,43,67,.82))!important}
+.dx-module-card:nth-child(3n+2){background:linear-gradient(145deg,rgba(91,68,111,.56),rgba(43,39,66,.84))!important}
+.dx-module-card:nth-child(3n){background:linear-gradient(145deg,rgba(48,100,105,.48),rgba(35,53,70,.84))!important}
+.dx-module-card:hover{
+ transform:translateY(-4px)!important;
+ border-color:rgba(174,218,226,.55)!important;
+ box-shadow:0 18px 38px rgba(4,8,20,.30),0 0 24px rgba(126,173,206,.10)!important;
+}
+.dx-module-icon{
+ background:linear-gradient(145deg,#c6d9f3,#9cc9d0)!important;
+ color:#263b55!important;
+ box-shadow:0 5px 16px rgba(7,13,30,.20)!important;
+}
+.dx-module-card:nth-child(3n+2) .dx-module-icon{background:linear-gradient(145deg,#e1c9ef,#b8b2e3)!important;color:#443653!important}
+.dx-module-card:nth-child(3n) .dx-module-icon{background:linear-gradient(145deg,#c2e8dc,#9ccfc7)!important;color:#244e4a!important}
+.dx-module-kicker{color:#b8c6eb!important;letter-spacing:1.9px!important}
+.dx-module-card strong{color:#fff!important}
+.dx-module-card small{color:#d1d3e4!important}
+.dx-module-card>b{color:#b8e1e4!important}
+.dx-module-card:nth-child(3n+2)>b{color:#ddc9f0!important}
+.dx-module-card:nth-child(3n)>b{color:#aee0d4!important}
+.dx-module-nav .tab{background:rgba(63,65,94,.55)!important;border:1px solid rgba(180,190,225,.15)!important;color:#e1e4f4!important}
+.dx-module-nav .tab.active,.dx-module-nav .tab[aria-selected="true"]{background:linear-gradient(120deg,#8bbac4,#9f9bd0)!important;color:#182a3b!important;border-color:transparent!important}
+.dx-overview-foot{border-color:rgba(190,195,230,.16)!important;color:#c4c8dd!important}
+@media(max-width:560px){
+ .dx-module-card{padding:16px!important}
+ .dx-module-card strong{color:#fff!important}
+}
