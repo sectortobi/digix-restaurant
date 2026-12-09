@@ -43,7 +43,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#c58b3d;box-sh
 <section id="orders-view" class="panel dx-orders-workspace">
 <div class="dx-workspace-heading"><div><span class="dx-eyebrow">LIVE ORDER INTELLIGENCE</span><h2>Orders & Sales</h2><p class="muted">অর্ডার খুঁজুন, সম্পূর্ণ বিবরণ দেখুন এবং নিরাপদে স্ট্যাটাস আপডেট করুন।</p></div><button class="btn secondary" id="refresh-orders">↻ Refresh</button></div>
 <div class="dx-order-metrics"><div><small>Loaded orders</small><strong id="orders-loaded-count">—</strong></div><div><small>In progress</small><strong id="orders-progress-count">—</strong></div><div><small>Paid total</small><strong id="orders-paid-total">—</strong></div></div>
-<div class="dx-order-filters"><input id="orders-search" type="search" placeholder="Search order, customer or phone…"><select id="orders-status-filter"><option value="all">All statuses</option><option>pending</option><option>confirmed</option><option>preparing</option><option>ready</option><option>completed</option><option>cancelled</option></select><select id="orders-type-filter"><option value="all">All order types</option><option value="dine_in">Dine-in</option><option value="takeaway">Takeaway</option></select></div>
+<div class="dx-order-filters"><input id="orders-search" type="search" placeholder="Search order, customer or phone…"><select id="orders-status-filter"><option value="all">All statuses</option><option>pending</option><option>confirmed</option><option>preparing</option><option>ready</option><option>completed</option><option>cancelled</option></select><select id="orders-type-filter"><option value="all">All order types</option><option value="dine_in">Dine-in</option><option value="takeaway">Takeaway</option><option value="delivery">Home Delivery</option></select></div>
 <div id="orders-table" class="muted">Loading...</div><div class="dx-order-empty" id="orders-filter-empty" hidden>No orders match these filters.</div>
 <div id="order-detail" class="dx-order-detail" hidden><div class="dx-order-detail-head"><div><span class="dx-eyebrow">ORDER DOSSIER</span><h3 id="order-detail-title">Order details</h3></div><button type="button" class="btn secondary" id="order-detail-close">Close ✕</button></div><div id="order-detail-content"></div></div>
 <div style="text-align:center;margin-top:18px"><button class="btn secondary" id="orders-load-more" hidden>Load more orders</button></div></section>
@@ -85,17 +85,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#c58b3d;box-sh
   $('order-detail-title').textContent='Order #'+o.order_number;
   const root=$('order-detail-content');root.replaceChildren();
   const meta=document.createElement('div');meta.className='dx-order-detail-grid';
-  const fields=[['Customer',o.customer_name||'Walk-in'],['Phone',o.customer_phone||'Not provided'],['Order type',o.order_type==='dine_in'?'Dine-in':'Takeaway'],['Table',o.table_number?'Table '+o.table_number:'—'],['Placed',new Date(o.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})],['Payment',o.payment_status||'unpaid'],['Order status',o.status||'—'],['Total','৳'+Number(o.total||0).toLocaleString('en-BD')]];
+  const fields=[['Customer',o.customer_name||'Walk-in'],['Phone',o.customer_phone||'Not provided'],['Order type',o.order_type==='dine_in'?'Dine-in':o.order_type==='delivery'?'Home Delivery':'Takeaway'],['Table',o.table_number?'Table '+o.table_number:'—'],['Placed',new Date(o.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})],['Payment',o.payment_status||'unpaid'],['Order status',o.status||'—'],['Total','৳'+Number(o.total||0).toLocaleString('en-BD')]];
   fields.forEach(([k,v])=>{const box=document.createElement('div');box.className='dx-order-fact';const label=document.createElement('small');label.textContent=k;const val=document.createElement('strong');val.textContent=v;box.append(label,val);meta.append(box);});root.append(meta);
   const h=document.createElement('h4');h.textContent='Items in this order';root.append(h);
   const list=document.createElement('div');list.className='dx-order-items';
   (o.order_items||[]).forEach(item=>{const row=document.createElement('div');row.className='dx-order-item';const name=document.createElement('span');name.textContent=item.item_name+' × '+item.quantity;const price=document.createElement('strong');price.textContent='৳'+(Number(item.unit_price||0)*Number(item.quantity||0)).toLocaleString('en-BD');row.append(name,price);list.append(row);});
   if(!(o.order_items||[]).length){const p=document.createElement('p');p.textContent='No item details available.';list.append(p);}
-  root.append(list);$('order-detail').hidden=false;$('order-detail').scrollIntoView({behavior:'smooth',block:'start'});
+  root.append(list);if(o.notes){const note=document.createElement('p');note.className='dx-order-note';note.textContent=o.notes;root.append(note);}$('order-detail').hidden=false;$('order-detail').scrollIntoView({behavior:'smooth',block:'start'});
  }
  async function loadOrders(reset=true){
   if(reset){orderOffset=0;orderRecords.clear();$('orders-load-more').hidden=true;$('orders-load-more').disabled=true;}
-  const {data,error}=await db.from('orders').select('id,order_number,customer_name,customer_phone,order_type,table_number,status,payment_status,total,created_at,order_items(item_name,quantity,unit_price)').order('created_at',{ascending:false}).order('id',{ascending:false}).range(orderOffset,orderOffset+99);
+  const {data,error}=await db.from('orders').select('id,order_number,customer_name,customer_phone,order_type,table_number,status,payment_status,total,created_at,notes,order_items(item_name,quantity,unit_price)').order('created_at',{ascending:false}).order('id',{ascending:false}).range(orderOffset,orderOffset+99);
   if(error){$('orders-table').textContent='Orders load failed: '+error.message;$('orders-load-more').disabled=false;return;}
   if(!data.length&&orderOffset===0){$('orders-table').textContent='No orders yet.';$('orders-loaded-count').textContent='0';$('orders-progress-count').textContent='0';$('orders-paid-total').textContent='৳0';return;}
   let t=orderOffset===0?null:$('orders-table').querySelector('table');
@@ -104,10 +104,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#c58b3d;box-sh
   const transitions={pending:['confirmed','cancelled'],confirmed:['preparing','cancelled'],preparing:['ready','cancelled'],ready:['completed','cancelled'],completed:[],cancelled:[]};
   data.forEach(o=>{
    orderRecords.set(String(o.id),o);
-   const tr=document.createElement('tr');tr.dataset.orderId=o.id;tr.dataset.status=o.status;tr.dataset.type=o.order_type;tr.dataset.search=('#'+o.order_number+' '+(o.customer_name||'')+' '+(o.customer_phone||'')).toLowerCase();
+   const tr=document.createElement('tr');tr.dataset.orderId=o.id;tr.dataset.status=o.status;tr.dataset.type=o.order_type;tr.dataset.search=('#'+o.order_number+' '+(o.customer_name||'')+' '+(o.customer_phone||'')+' '+(o.notes||'')).toLowerCase();
    tr.innerHTML='<td><strong>#'+o.order_number+'</strong><br><small>'+new Date(o.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})+'</small></td><td></td><td></td><td><strong>৳'+Number(o.total).toLocaleString('en-BD')+'</strong></td><td></td><td><span class="status"></span></td><td></td><td></td>';
    tr.children[1].textContent=(o.customer_name||'Walk-in')+(o.customer_phone?' / '+o.customer_phone:'');
-   tr.children[2].textContent=o.order_type==='dine_in'?'Dine-in'+(o.table_number?' · Table '+o.table_number:''):'Takeaway';
+   tr.children[2].textContent=o.order_type==='dine_in'?'Dine-in'+(o.table_number?' · Table '+o.table_number:''):o.order_type==='delivery'?'Home Delivery':'Takeaway';
    tr.children[4].textContent=o.payment_status==='paid'?'Paid':'Unpaid';tr.children[5].firstChild.textContent=o.status;
    const details=document.createElement('button');details.type='button';details.className='btn secondary dx-detail-button';details.textContent='View ↗';details.onclick=()=>showOrderDetail(o.id);tr.children[6].append(details);
    const sel=document.createElement('select');
