@@ -485,14 +485,14 @@ footer{background:#35101a}
 }
 
 </style>
-<link rel="stylesheet" href="assets/digix-atelier.css?v=7">
+<link rel="stylesheet" href="assets/digix-atelier.css?v=8">
 </head>
 
 <body>
 
 <header>
   <div class="logo">SHAH AMANAT <span>✦</span></div>
-  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav" onclick="window.digixToggleMenu(event)">☰</button>
   <nav id="main-nav">
     <a href="#home">Home</a>
     <a href="#menu">Menu</a>
@@ -997,31 +997,47 @@ footer{background:#35101a}
 </script>
 
 <script id="digix-mobile-navigation">
-(function(){
-  // DIGIX mobile navigation toggle
-  const toggle=document.getElementById('nav-toggle');
-  const nav=document.getElementById('main-nav');
-  if(!toggle||!nav)return;
-  function closeMenu(){
+window.digixToggleMenu = function(event){
+  if(event){event.preventDefault();event.stopPropagation();}
+  var nav=document.getElementById('main-nav');
+  var toggle=document.getElementById('nav-toggle');
+  if(!nav||!toggle)return;
+  var opening=toggle.getAttribute('aria-expanded')!=='true';
+  if(opening){
+    nav.classList.add('open');
+    nav.style.setProperty('display','flex','important');
+    nav.style.setProperty('flex-direction','column','important');
+    nav.style.setProperty('width','100%','important');
+    nav.style.setProperty('flex-basis','100%','important');
+  }else{
     nav.classList.remove('open');
+    nav.style.removeProperty('display');
+    nav.style.removeProperty('flex-direction');
+    nav.style.removeProperty('width');
+    nav.style.removeProperty('flex-basis');
+  }
+  toggle.setAttribute('aria-expanded',String(opening));
+  toggle.setAttribute('aria-label',opening?'Close navigation':'Open navigation');
+  toggle.textContent=opening?'✕':'☰';
+};
+(function(){
+  var nav=document.getElementById('main-nav');
+  var toggle=document.getElementById('nav-toggle');
+  if(!nav||!toggle)return;
+  nav.addEventListener('click',function(event){
+    var link=event.target.closest('a');
+    if(!link)return;
+    nav.classList.remove('open');
+    nav.style.removeProperty('display');
+    nav.style.removeProperty('flex-direction');
+    nav.style.removeProperty('width');
+    nav.style.removeProperty('flex-basis');
     toggle.setAttribute('aria-expanded','false');
     toggle.setAttribute('aria-label','Open navigation');
     toggle.textContent='☰';
-  }
-  toggle.addEventListener('click',function(){
-    const isOpen=nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded',String(isOpen));
-    toggle.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');
-    toggle.textContent=isOpen?'✕':'☰';
-  });
-  nav.querySelectorAll('a').forEach(function(link){
-    link.addEventListener('click',closeMenu);
   });
   document.addEventListener('keydown',function(event){
-    if(event.key==='Escape')closeMenu();
-  });
-  window.addEventListener('resize',function(){
-    if(window.innerWidth>700)closeMenu();
+    if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true')window.digixToggleMenu();
   });
 })();
 </script>
