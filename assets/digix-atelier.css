@@ -1298,3 +1298,16 @@ body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card small{color:
 body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card .dx-module-kicker{color:#557783!important}
 body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card>b{color:#176b68!important}
 body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card .dx-module-icon{background:#fff!important;color:#176b68!important}
+
+
+/* Full-page backdrop refresh — keep the approved pastel workspace cards unchanged */
+body:has(#dashboard){
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(103,151,199,.20),transparent 34%),
+    radial-gradient(ellipse at 92% 28%,rgba(177,139,196,.19),transparent 32%),
+    radial-gradient(ellipse at 72% 92%,rgba(220,157,139,.16),transparent 30%),
+    linear-gradient(135deg,#e1ebf5 0%,#e9e4f2 48%,#f1e7e3 100%)!important;
+  background-attachment:fixed!important;
+}
+body:has(#dashboard) #dashboard{background:transparent!important}
+body:has(#dashboard) #dashboard>.toolbar{border-color:rgba(91,119,151,.18)!important}
