@@ -195,7 +195,7 @@ function renderPosHistory(){
  const q=($('history-search')?.value||'').trim().toLowerCase();
  const filter=$('history-filter')?.value||'all';
  const rows=posHistoryRows.filter(o=>{
-  const hay=[o.order_number,o.customer_name,o.order_type,o.status,o.payment_status].join(' ').toLowerCase();
+  const hay=[o.order_number,o.customer_name,o.order_type,o.status,o.payment_status,o.payment_method].join(' ').toLowerCase();
   const textMatch=!q||hay.includes(q);
   const filterMatch=filter==='all'||(filter==='paid'&&o.payment_status==='paid')||(filter==='unpaid'&&o.payment_status!=='paid')||(filter==='dine_in'&&o.order_type==='dine_in')||(filter==='takeaway'&&o.order_type==='takeaway');
   return textMatch&&filterMatch;
@@ -216,7 +216,8 @@ function renderPosHistory(){
   const type=document.createElement('span');type.textContent=order.order_type==='dine_in'?'Dine-in':'Takeaway';
   const status=document.createElement('span');status.textContent=(order.status||'—')+' · '+(order.payment_status||'—');
   const customer=document.createElement('span');customer.textContent=order.customer_name||'Walk-in customer';
-  meta.append(type,status,customer);
+  const payment=document.createElement('span');payment.textContent='Payment: '+String(order.payment_method||'—').replace(/_/g,' ').replace(/\\b\\w/g,ch=>ch.toUpperCase());
+  meta.append(type,status,payment,customer);
   const actions=document.createElement('div');actions.className='pos-history-actions';
   const detailBtn=document.createElement('button');detailBtn.type='button';detailBtn.className='pos-ghost';detailBtn.textContent='View items';
   const receiptBtn=document.createElement('button');receiptBtn.type='button';receiptBtn.className='pos-receipt-btn';receiptBtn.textContent='View / Print Receipt';
