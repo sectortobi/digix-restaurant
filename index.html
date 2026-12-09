@@ -623,20 +623,6 @@ footer{background:#35101a}
 
 <script>
 (() => {
-  const navToggle = document.getElementById('nav-toggle');
-  const mainNav = document.getElementById('main-nav');
-  navToggle.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-    navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-    navToggle.textContent = isOpen ? '✕' : '☰';
-  });
-  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Open navigation');
-    navToggle.textContent = '☰';
-  }));
   const orderType = document.getElementById('order-type');
   const tableField = document.getElementById('table-number');
   function updateOrderFields() {
