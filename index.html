@@ -563,7 +563,7 @@ footer{background:#35101a}
     <p id="empty-cart">এখনো কোনো খাবার যোগ করা হয়নি।</p>
     <ul class="cart-list" id="cart-list"></ul>
     <button class="add-btn" id="clear-cart" type="button">Clear Cart</button>
-    <div id="qr-table-banner" hidden style="margin:12px 0;padding:12px;border:1px solid #b99458;border-radius:8px;background:#fff8e9;color:#344b38;font-weight:700">আপনি Table <span id="qr-table-label"></span>-এর QR Code scan করেছেন। আপনার অর্ডার এই টেবিলে যাবে।</div>
+    <div id="qr-table-banner" hidden style="margin:12px 0;padding:12px;border:1px solid #b99458;border-radius:8px;background:#fff8e9;color:#344b38;font-weight:700">আপনি Table <span id="qr-table-label"></span>-এর QR Code scan করেছেন। Order type: Dine-in — Takeaway নির্বাচন করা যাবে না।
     <form class="order-form" id="order-form">
       <input id="customer-name" type="text" placeholder="আপনার নাম" autocomplete="name" minlength="2" maxlength="80" required>
       <input id="customer-phone" type="tel" placeholder="মোবাইল নম্বর (ঐচ্ছিক)" autocomplete="tel" inputmode="tel" maxlength="20" aria-label="মোবাইল নম্বর ঐচ্ছিক">
@@ -666,6 +666,7 @@ footer{background:#35101a}
   const writeCart = value => { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (_) {} };
   const qrParams = new URLSearchParams(window.location.search);
   const qrTable = (qrParams.get('table') || '').trim();
+  const validQrTable = /^[A-Za-z0-9-]{1,12}$/.test(qrTable);
   const qrBanner = document.getElementById('qr-table-banner');
   const tableInput = document.getElementById('table-number');
   const orderTypeInput = document.getElementById('order-type');
@@ -692,7 +693,7 @@ footer{background:#35101a}
   }
   try { await refreshAvailableTables(); }
   catch (error) { document.getElementById('order-status').textContent = 'টেবিলের তথ্য লোড হয়নি। পরে Refresh করে চেষ্টা করুন।'; }
-  if (qrTable && /^[A-Za-z0-9-]{1,12}$/.test(qrTable)) {
+  if (validQrTable) {
     orderTypeInput.value = 'Dine-in';
     orderTypeInput.disabled = true;
     tableInput.disabled = true;
@@ -893,7 +894,8 @@ footer{background:#35101a}
     }
     const cart = readCart();
     if (!Object.keys(cart).length) { status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।'; return; }
-    const selectedType = document.getElementById('order-type').value;
+    const selectedType = validQrTable ? 'Dine-in' : document.getElementById('order-type').value;
+    if (validQrTable && availableTableNumbers.has(qrTable)) tableInput.value = qrTable;
     const type = selectedType === 'Dine-in' ? 'dine_in' : 'takeaway';
     if (type === 'dine_in') {
       try { await refreshAvailableTables(); }
@@ -908,7 +910,7 @@ footer{background:#35101a}
       p_customer_name: document.getElementById('customer-name').value.trim(),
       p_customer_phone: document.getElementById('customer-phone').value.trim(),
       p_order_type: type,
-      p_table_number: type === 'dine_in' ? document.getElementById('table-number').value.trim() : null,
+      p_table_number: validQrTable ? qrTable : (type === 'dine_in' ? document.getElementById('table-number').value.trim() : null),
       p_notes: document.getElementById('customer-address').value.trim(),
       p_items: Object.entries(cart).map(([id,quantity]) => ({menu_item_id:menuById[id]?.id,quantity}))
     };
@@ -951,7 +953,7 @@ footer{background:#35101a}
     writeCart({}); drawCart();
     status.textContent = 'অর্ডার সফল! Order #' + data.order_number + '। রসিদ নিচে দেখুন।';
     event.target.reset();
-    if (qrTable && /^[A-Za-z0-9-]{1,12}$/.test(qrTable)) {
+    if (validQrTable) {
       document.getElementById('order-type').value = 'Dine-in';
       document.getElementById('order-type').disabled = true;
       document.getElementById('table-number').value = qrTable;
