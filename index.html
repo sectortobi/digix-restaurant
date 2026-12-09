@@ -570,14 +570,12 @@ footer{background:#35101a}
       <select id="order-type" required>
         <option value="Takeaway">Takeaway / নিজে নিয়ে যাব</option>
         <option value="Dine-in">Dine-in / রেস্টুরেন্টে খাব</option>
-        <option value="Delivery">Home Delivery / বাসায় পৌঁছে দিন</option>
       </select>
       <select id="table-number" aria-label="Dine-in table"><option value="">টেবিল নির্বাচন করুন</option></select>
-      <input id="delivery-address" type="text" autocomplete="street-address" placeholder="ডেলিভারির ঠিকানা (এলাকা, রাস্তা, বাড়ি) *" maxlength="300" hidden disabled>
       <textarea id="customer-address" placeholder="বিশেষ নির্দেশনা (ঐচ্ছিক)"></textarea>
       <button class="button" type="submit">অর্ডার পাঠান</button>
     </form>
-    <p class="order-note">আপনি Takeaway, Dine-in অথবা Home Delivery বেছে নিতে পারবেন। Delivery অর্ডারে সম্পূর্ণ ঠিকানা দিন। অর্ডারটি রেস্টুরেন্ট কর্তৃপক্ষ নিশ্চিত করবে।</p>
+    <p class="order-note">আপনি Takeaway অথবা Dine-in বেছে নিতে পারবেন। অর্ডারটি রেস্টুরেন্ট কর্তৃপক্ষ নিশ্চিত করবে।</p>
     <p class="order-status" id="order-status" aria-live="polite"></p>
     <section class="receipt-panel" id="customer-receipt" aria-live="polite"><h3>Shah Amanat Restaurant</h3><p class="receipt-sub">শাহ আমানত রেস্টুরেন্ট · CUSTOMER ORDER RECEIPT</p><div id="receipt-content"></div><div class="receipt-actions"><button type="button" id="print-customer-receipt">Print Receipt</button></div></section>
   </div>
@@ -718,15 +716,9 @@ footer{background:#35101a}
   }
   function syncTableField() {
     const isDineIn = orderTypeInput.value === 'Dine-in' || Boolean(qrTable);
-    const isDelivery = orderTypeInput.value === 'Delivery' && !qrTable;
-    const deliveryAddress = document.getElementById('delivery-address');
     tableInput.hidden = !isDineIn;
     tableInput.required = isDineIn;
-    deliveryAddress.hidden = !isDelivery;
-    deliveryAddress.disabled = !isDelivery;
-    deliveryAddress.required = isDelivery;
     if (!qrTable && !isDineIn) tableInput.value = '';
-    if (!isDelivery) deliveryAddress.value = '';
   }
   orderTypeInput.addEventListener('change', syncTableField);
   syncTableField();
@@ -902,9 +894,7 @@ footer{background:#35101a}
     const cart = readCart();
     if (!Object.keys(cart).length) { status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।'; return; }
     const selectedType = document.getElementById('order-type').value;
-    const type = selectedType === 'Dine-in' ? 'dine_in' : selectedType === 'Delivery' ? 'delivery' : 'takeaway';
-    const deliveryAddress = document.getElementById('delivery-address').value.trim();
-    if (type === 'delivery' && deliveryAddress.length < 8) { status.textContent = 'ডেলিভারির সম্পূর্ণ ঠিকানা দিন (কমপক্ষে ৮ অক্ষর)।'; return; }
+    const type = selectedType === 'Dine-in' ? 'dine_in' : 'takeaway';
     if (type === 'dine_in') {
       try { await refreshAvailableTables(); }
       catch (error) { status.textContent = 'টেবিলের অবস্থা যাচাই করা যায়নি। আবার চেষ্টা করুন।'; return; }
@@ -919,9 +909,7 @@ footer{background:#35101a}
       p_customer_phone: document.getElementById('customer-phone').value.trim(),
       p_order_type: type,
       p_table_number: type === 'dine_in' ? document.getElementById('table-number').value.trim() : null,
-      p_notes: type === 'delivery'
-        ? 'Delivery address: ' + deliveryAddress + (document.getElementById('customer-address').value.trim() ? '\nInstructions: ' + document.getElementById('customer-address').value.trim() : '')
-        : document.getElementById('customer-address').value.trim(),
+      p_notes: document.getElementById('customer-address').value.trim(),
       p_items: Object.entries(cart).map(([id,quantity]) => ({menu_item_id:menuById[id]?.id,quantity}))
     };
     if (payload.p_items.some(x => !x.menu_item_id)) { status.textContent = 'Cart-এর একটি খাবার আর পাওয়া যাচ্ছে না। পেজ Refresh করুন।'; return; }
@@ -941,14 +929,14 @@ footer{background:#35101a}
     const receiptItems = Object.entries(cart).map(([id,quantity]) => ({name:menuById[id].name,price:Number(menuById[id].price),quantity}));
     const receiptCustomer = payload.p_customer_name;
     const receiptPhone = payload.p_customer_phone;
-    const receiptType = payload.p_order_type === 'dine_in' ? 'Dine-in' : payload.p_order_type === 'delivery' ? 'Home Delivery' : 'Takeaway';
+    const receiptType = payload.p_order_type === 'dine_in' ? 'Dine-in' : 'Takeaway';
     const receiptTable = payload.p_table_number || '—';
     const receiptTotal = Number(data.total);
     const receiptDate = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',dateStyle:'medium',timeStyle:'short'}).format(new Date());
     const content = document.getElementById('receipt-content');
     content.replaceChildren();
     const meta = document.createElement('div'); meta.className='receipt-meta';
-    [[ 'Order No.',String(data.order_number)],['Date',receiptDate],['Customer',receiptCustomer],['Phone',receiptPhone || '—'],['Order Type',receiptType],['Table',receiptType==='Dine-in'?receiptTable:'—'],...(payload.p_order_type==='delivery'?[['Delivery address',deliveryAddress]]:[])].forEach(([k,v])=>{const cell=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';cell.append(strong,document.createTextNode(v));meta.append(cell);});
+    [[ 'Order No.',String(data.order_number)],['Date',receiptDate],['Customer',receiptCustomer],['Phone',receiptPhone || '—'],['Order Type',receiptType],['Table',receiptType==='Dine-in'?receiptTable:'—']].forEach(([k,v])=>{const cell=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';cell.append(strong,document.createTextNode(v));meta.append(cell);});
     const table=document.createElement('table');table.className='receipt-items';
     const thead=document.createElement('thead');const hr=document.createElement('tr');
     ['Item','Qty','Price','Amount'].forEach(label=>{const th=document.createElement('th');th.textContent=label;hr.append(th);});thead.append(hr);table.append(thead);
