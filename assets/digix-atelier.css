@@ -1240,3 +1240,35 @@ body:has(#dashboard) .btn.secondary{background:#edf5f5!important;color:#246568!i
   body:has(#dashboard) .dx-module-card{min-height:145px!important}
   body:has(#dashboard) .dx-module-card small{font-size:10px!important}
 }
+
+
+/* FINAL FIX — replace dark module tiles and dark order rows */
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(1){background:linear-gradient(135deg,#e7f7f4,#f7fcfb)!important;border-color:#a9d9d1!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(2){background:linear-gradient(135deg,#f1ebfb,#fbf9ff)!important;border-color:#d2c3ed!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(3){background:linear-gradient(135deg,#e9f5eb,#f8fcf8)!important;border-color:#b9d9c0!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(4){background:linear-gradient(135deg,#fff2df,#fffbf4)!important;border-color:#e9c99b!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(5){background:linear-gradient(135deg,#fbecef,#fff9fa)!important;border-color:#e6bdc7!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(6){background:linear-gradient(135deg,#e8f3fb,#f8fcff)!important;border-color:#b8d3e7!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(7){background:linear-gradient(135deg,#f1f3e4,#fbfcf6)!important;border-color:#d2d9a8!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(8){background:linear-gradient(135deg,#e9efff,#f9faff)!important;border-color:#bfcef1!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:nth-child(9){background:linear-gradient(135deg,#fff0e7,#fffbf8)!important;border-color:#edc5ad!important}
+body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card:after{width:4px!important;opacity:1!important}
+body:has(#dashboard) #overview-view .dx-module-card strong{color:#263f50!important}
+body:has(#dashboard) #overview-view .dx-module-card small{color:#627584!important}
+body:has(#dashboard) #overview-view .dx-module-card .dx-module-icon{background:rgba(255,255,255,.82)!important;border:1px solid rgba(80,110,125,.15)!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table{border-collapse:separate!important;border-spacing:0 7px!important;background:transparent!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table thead th{background:#e5f1f2!important;color:#315d66!important;border:0!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr,
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr:nth-child(even),
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr:hover{background:transparent!important;box-shadow:none!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr td{background:#fff!important;color:#40566a!important;border-top:1px solid #dfe9eb!important;border-bottom:1px solid #dfe9eb!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr:nth-child(even) td{background:#f1f7f8!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr:hover td{background:#e8f5f3!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr td:first-child{border-left:4px solid #28a69a!important;border-radius:9px 0 0 9px!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr td:last-child{border-right:1px solid #dfe9eb!important;border-radius:0 9px 9px 0!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr td strong{color:#28495c!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr td small{color:#788996!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table .status{background:#e0f3e9!important;color:#23744e!important;border:1px solid #c8e8d7!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table .btn.secondary{background:#edf5f5!important;color:#246568!important;border:1px solid #d3e5e5!important}
+body:has(#dashboard) #orders-view #orders-table table.dx-orders-table select{background:#fff!important;color:#40566a!important;border:1px solid #d5e1e4!important}
+@media(max-width:560px){body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card{min-height:145px!important}body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr td{padding:10px 9px!important}}
