@@ -140,3 +140,26 @@ tr:last-child td{border-bottom:0!important}
 .food-media>.food-video{transition:opacity .35s,transform .6s}
 @media(max-width:700px){.food-media{height:142px}}
 @media(max-width:370px){.food-media{height:190px}}
+
+
+/* DIGIX Restaurant OS — control center v1 */
+.dx-module-nav{position:sticky;top:76px;z-index:30;padding:10px 0;background:rgba(242,240,233,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(193,139,85,.16)}
+.dx-overview{padding:clamp(18px,3vw,34px);border:1px solid var(--dx-line);border-radius:24px;background:linear-gradient(135deg,#fffdf8 0%,#f5f1e7 100%);box-shadow:var(--dx-shadow)}
+.dx-overview-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:26px}
+.dx-eyebrow{font-size:10px;letter-spacing:2.5px;font-weight:900;color:var(--dx-copper)}
+.dx-overview-head h2{font:800 clamp(25px,3vw,38px)/1.2 'Playfair Display','Hind Siliguri',serif;color:var(--dx-forest);margin:9px 0}
+.dx-overview-head p{margin:0;color:var(--dx-muted);line-height:1.7}
+.dx-live-pill{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #dce4d8;border-radius:999px;background:#f2f6ef;color:var(--dx-forest);font-size:12px;font-weight:800;white-space:nowrap}
+.dx-live-pill i{width:8px;height:8px;border-radius:50%;background:#4c9a68;box-shadow:0 0 0 4px #4c9a681a}
+.dx-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dx-module-card{position:relative;display:flex;min-height:205px;flex-direction:column;align-items:flex-start;text-align:left;padding:20px!important;border:1px solid #e8e0d2!important;border-radius:17px!important;background:#fffefa!important;color:var(--dx-ink)!important;box-shadow:0 8px 24px rgba(23,35,30,.045)!important;text-decoration:none!important;transition:transform .22s,border-color .22s,box-shadow .22s!important}
+.dx-module-card:hover{transform:translateY(-5px)!important;border-color:var(--dx-copper)!important;box-shadow:0 18px 34px rgba(23,35,30,.10)!important}
+.dx-module-icon{display:grid;place-items:center;width:40px;height:40px;margin-bottom:17px;border-radius:12px;background:#edf1e9;color:var(--dx-forest);font-size:21px;font-weight:900}
+.dx-module-kicker{font-size:9px;letter-spacing:1.7px;color:#a47748;font-weight:900}
+.dx-module-card strong{margin:6px 0 5px;font:800 20px 'Playfair Display','Hind Siliguri',serif;color:var(--dx-forest)}
+.dx-module-card small{font-size:12px;line-height:1.65;color:var(--dx-muted);font-weight:600}
+.dx-module-card>b{margin-top:auto;padding-top:17px;font-size:11px;color:#a16d3e;font-weight:900}
+.dx-module-link{cursor:pointer}
+.dx-overview-foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--dx-line);font-size:11px;color:var(--dx-muted);font-weight:700}
+@media(max-width:900px){.dx-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dx-module-nav{top:64px}}
+@media(max-width:560px){.dx-overview{padding:17px;border-radius:18px}.dx-overview-head{align-items:flex-start;flex-direction:column}.dx-module-grid{grid-template-columns:1fr;gap:10px}.dx-module-card{min-height:175px;padding:17px!important}.dx-module-icon{margin-bottom:12px}.dx-overview-foot{flex-direction:column;gap:5px}.dx-module-nav{position:relative;top:auto}}
