@@ -485,7 +485,7 @@ footer{background:#35101a}
 }
 
 </style>
-<link rel="stylesheet" href="assets/digix-atelier.css?v=8">
+<link rel="stylesheet" href="assets/digix-atelier.css?v=9">
 </head>
 
 <body>
@@ -651,8 +651,9 @@ footer{background:#35101a}
   const readCart = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
   const writeCart = value => { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (_) {} };
   const qrParams = new URLSearchParams(window.location.search);
-  const qrTable = (qrParams.get('table') || '').trim();
-  const validQrTable = /^[A-Za-z0-9-]{1,12}$/.test(qrTable);
+  const qrTable = (qrParams.get('table') || qrParams.get('table_number') || qrParams.get('t') || '').trim();
+  // A table QR always means Dine-in. Accept existing and newer QR URL formats.
+  const validQrTable = /^[A-Za-z0-9][A-Za-z0-9 -]{0,19}$/.test(qrTable);
   const qrBanner = document.getElementById('qr-table-banner');
   const tableInput = document.getElementById('table-number');
   const orderTypeInput = document.getElementById('order-type');
@@ -680,24 +681,24 @@ footer{background:#35101a}
   try { await refreshAvailableTables(); }
   catch (error) { document.getElementById('order-status').textContent = 'টেবিলের তথ্য লোড হয়নি। পরে Refresh করে চেষ্টা করুন।'; }
   if (validQrTable) {
+    // Lock the order to the scanned table; never allow Takeaway from a table QR.
     orderTypeInput.value = 'Dine-in';
     orderTypeInput.disabled = true;
-    tableInput.disabled = true;
-    if (availableTableNumbers.has(qrTable)) tableInput.value = qrTable;
-    else {
-      const unavailable = document.createElement('option');
-      unavailable.value = qrTable;
-      unavailable.textContent = 'Table ' + qrTable + ' এখন বন্ধ বা দখলকৃত';
-      tableInput.append(unavailable);
-      tableInput.value = qrTable;
-      tableInput.disabled = true;
-      document.getElementById('order-status').textContent = 'এই টেবিলটি বর্তমানে অর্ডারের জন্য উপলভ্য নয়। রেস্টুরেন্ট কর্মীর সাহায্য নিন।';
-    }
+    orderTypeInput.setAttribute('aria-label','QR scan থেকে Dine-in নির্ধারিত');
+    tableInput.disabled = false;
     tableInput.hidden = false;
     tableInput.required = true;
-    tableInput.readOnly = true;
-    tableInput.required = true;
-    tableInput.placeholder = 'QR থেকে নির্ধারিত টেবিল';
+    tableInput.replaceChildren();
+    const scannedOption = document.createElement('option');
+    scannedOption.value = qrTable;
+    scannedOption.textContent = 'Table ' + qrTable + ' (QR scanned)';
+    tableInput.append(scannedOption);
+    tableInput.value = qrTable;
+    tableInput.disabled = true;
+    tableInput.setAttribute('aria-label','QR scan থেকে নির্ধারিত টেবিল');
+    if (!availableTableNumbers.has(qrTable)) {
+      document.getElementById('order-status').textContent = 'এই টেবিলটি বর্তমানে খালি নেই বা বন্ধ। রেস্টুরেন্ট কর্মীর সাহায্য নিন।';
+    }
     document.getElementById('qr-table-label').textContent = qrTable;
     qrBanner.hidden = false;
   }
@@ -881,7 +882,7 @@ footer{background:#35101a}
     const cart = readCart();
     if (!Object.keys(cart).length) { status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।'; return; }
     const selectedType = validQrTable ? 'Dine-in' : document.getElementById('order-type').value;
-    if (validQrTable && availableTableNumbers.has(qrTable)) tableInput.value = qrTable;
+    if (validQrTable) { orderTypeInput.value = 'Dine-in'; tableInput.value = qrTable; }
     const type = selectedType === 'Dine-in' ? 'dine_in' : 'takeaway';
     if (type === 'dine_in') {
       try { await refreshAvailableTables(); }
