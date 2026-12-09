@@ -714,6 +714,14 @@ footer{background:#35101a}
     document.getElementById('qr-table-label').textContent = qrTable;
     qrBanner.hidden = false;
   }
+  function syncTableField() {
+    const isDineIn = orderTypeInput.value === 'Dine-in' || Boolean(qrTable);
+    tableInput.hidden = !isDineIn;
+    tableInput.required = isDineIn;
+    if (!qrTable && !isDineIn) tableInput.value = '';
+  }
+  orderTypeInput.addEventListener('change', syncTableField);
+  syncTableField();
   const list = document.getElementById('cart-list');
   const count = document.getElementById('cart-count');
   const empty = document.getElementById('empty-cart');
