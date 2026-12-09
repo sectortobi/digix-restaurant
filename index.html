@@ -695,6 +695,7 @@ footer{background:#35101a}
   if (qrTable && /^[A-Za-z0-9-]{1,12}$/.test(qrTable)) {
     orderTypeInput.value = 'Dine-in';
     orderTypeInput.disabled = true;
+    tableInput.disabled = true;
     if (availableTableNumbers.has(qrTable)) tableInput.value = qrTable;
     else {
       const unavailable = document.createElement('option');
