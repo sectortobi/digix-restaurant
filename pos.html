@@ -108,4 +108,27 @@ body{background:radial-gradient(circle at 5% 0%,#e7f2f6,transparent 35%),linear-
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+
+<style id="pos-receipt-contrast-fix">
+/* Receipt must remain readable on screen and on thermal print */
+#receipt.receipt{background:#fff!important;color:#263b35!important;border:1px solid #d8e2dc!important;box-shadow:0 10px 28px rgba(30,55,45,.09)!important}
+#receipt.receipt h2{color:#183f32!important;font-weight:800!important}
+#receipt.receipt p,#receipt.receipt div,#receipt.receipt td,#receipt.receipt th{color:#354b43!important}
+#receipt.receipt .receipt-meta{color:#354b43!important}
+#receipt.receipt .receipt-meta b{color:#183f32!important}
+#receipt.receipt hr{border:0;border-top:1px solid #cbd8d0!important}
+#receipt.receipt table{background:#fff!important}
+#receipt.receipt th{background:#e8f0e9!important;color:#244638!important}
+#receipt.receipt td{background:#fff!important;color:#354b43!important}
+#receipt.receipt td.right,#receipt.receipt th.right{text-align:right!important}
+#receipt.receipt #receipt-summary p{color:#53675e!important}
+#receipt.receipt .receipt-total{color:#8b6030!important;font-weight:900!important}
+#receipt.receipt .receipt-actions button{background:#176b55!important;color:#fff!important}
+@media print{
+  #receipt.receipt,#receipt.receipt *{color:#202b25!important}
+  #receipt.receipt .receipt-actions{display:none!important}
+  #receipt.receipt th{background:#e8f0e9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
 </body></html>
