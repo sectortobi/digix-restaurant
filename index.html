@@ -485,7 +485,7 @@ footer{background:#35101a}
 }
 
 </style>
-<link rel="stylesheet" href="assets/digix-atelier.css?v=6">
+<link rel="stylesheet" href="assets/digix-atelier.css?v=7">
 </head>
 
 <body>
@@ -1006,5 +1006,36 @@ footer{background:#35101a}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+
+<script id="digix-mobile-navigation">
+(function(){
+  // DIGIX mobile navigation toggle
+  const toggle=document.getElementById('nav-toggle');
+  const nav=document.getElementById('main-nav');
+  if(!toggle||!nav)return;
+  function closeMenu(){
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Open navigation');
+    toggle.textContent='☰';
+  }
+  toggle.addEventListener('click',function(){
+    const isOpen=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',String(isOpen));
+    toggle.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');
+    toggle.textContent=isOpen?'✕':'☰';
+  });
+  nav.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click',closeMenu);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape')closeMenu();
+  });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>700)closeMenu();
+  });
+})();
+</script>
+
 </body>
 </html>
