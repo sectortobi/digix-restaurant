@@ -1272,3 +1272,29 @@ body:has(#dashboard) #orders-view #orders-table table.dx-orders-table .status{ba
 body:has(#dashboard) #orders-view #orders-table table.dx-orders-table .btn.secondary{background:#edf5f5!important;color:#246568!important;border:1px solid #d3e5e5!important}
 body:has(#dashboard) #orders-view #orders-table table.dx-orders-table select{background:#fff!important;color:#40566a!important;border:1px solid #d5e1e4!important}
 @media(max-width:560px){body:has(#dashboard) #overview-view .dx-module-grid>.dx-module-card{min-height:145px!important}body:has(#dashboard) #orders-view #orders-table table.dx-orders-table tbody tr td{padding:10px 9px!important}}
+
+
+/* Explicit light-color reset for the nine workspace tiles */
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card,
+body:has(#dashboard) #overview-view .dx-module-grid a.dx-module-card{
+  background-color:#f4f8f8!important;
+  background-image:none!important;
+  color:#29485a!important;
+  filter:none!important;
+  opacity:1!important;
+}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(1){background:#e4f5f1!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(2){background:#f0eafb!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(3){background:#e8f4e9!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(4){background:#fff0d9!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(5){background:#f9e9ed!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(6){background:#e5f1fa!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(7){background:#eff1df!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(8){background:#e7edff!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:nth-child(9){background:#ffede2!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card:before{background:transparent!important;opacity:0!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card strong{color:#29485a!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card small{color:#586f7d!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card .dx-module-kicker{color:#557783!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card>b{color:#176b68!important}
+body:has(#dashboard) #overview-view .dx-module-grid .dx-module-card .dx-module-icon{background:#fff!important;color:#176b68!important}
