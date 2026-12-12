@@ -573,7 +573,7 @@ footer{background:#35101a}
         <option value="Dine-in">Dine-in / রেস্টুরেন্টে খাব</option>
       </select>
       <select id="table-number" aria-label="Dine-in table"><option value="">টেবিল নির্বাচন করুন</option></select>
-      <textarea id="customer-address" placeholder="বিশেষ নির্দেশনা (ঐচ্ছিক)"></textarea>
+      <textarea id="customer-address" maxlength="500" placeholder="বিশেষ নির্দেশনা (ঐচ্ছিক)"></textarea>
       <button class="button" type="submit">অর্ডার পাঠান</button>
     </form>
     <p class="order-note">আপনি Takeaway অথবা Dine-in বেছে নিতে পারবেন। অর্ডারটি রেস্টুরেন্ট কর্তৃপক্ষ নিশ্চিত করবে।</p>
@@ -660,6 +660,7 @@ footer{background:#35101a}
   const orderTypeInput = document.getElementById('order-type');
   let availableTableNumbers = new Set();
   let tablesLoaded = false;
+  let orderSubmitting = false;
   async function refreshAvailableTables() {
     const selected = tableInput.value;
     const {data,error} = await db.from('dining_tables').select('table_number,status').eq('status','available').order('table_number');
@@ -887,12 +888,17 @@ footer{background:#35101a}
     const cart = readCart();
     if (!Object.keys(cart).length) { status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।'; return; }
     if (Object.values(cart).some(qty => !Number.isInteger(qty) || qty < 1 || qty > 20)) { status.textContent = 'প্রতিটি খাবারের পরিমাণ ১ থেকে ২০-এর মধ্যে রাখুন।'; return; }
+    if (orderSubmitting) { status.textContent = 'অর্ডার পাঠানো হচ্ছে, একটু অপেক্ষা করুন।'; return; }
+    orderSubmitting = true;
+    const submit = event.submitter;
+    const releaseSubmit = () => { orderSubmitting = false; if (submit) { submit.disabled = false; submit.textContent = 'অর্ডার পাঠান'; } };
+    if (submit) { submit.disabled = true; submit.textContent = 'তথ্য যাচাই হচ্ছে...'; }
     const selectedType = validQrTable ? 'Dine-in' : document.getElementById('order-type').value;
     if (validQrTable) { orderTypeInput.value = 'Dine-in'; tableInput.value = qrTable; }
     const type = selectedType === 'Dine-in' ? 'dine_in' : 'takeaway';
     if (type === 'dine_in') {
       try { await refreshAvailableTables(); }
-      catch (error) { status.textContent = 'টেবিলের অবস্থা যাচাই করা যায়নি। আবার চেষ্টা করুন।'; return; }
+      catch (error) { status.textContent = 'টেবিলের অবস্থা যাচাই করা যায়নি। আবার চেষ্টা করুন।'; releaseSubmit(); return; }
       const chosenTable = tableInput.value.trim();
       if (!chosenTable || !availableTableNumbers.has(chosenTable)) {
         status.textContent = 'এই টেবিলটি এখন খালি নেই বা বন্ধ। অন্য টেবিল নির্বাচন করুন।';
@@ -907,9 +913,8 @@ footer{background:#35101a}
       p_notes: document.getElementById('customer-address').value.trim(),
       p_items: Object.entries(cart).map(([id,quantity]) => ({menu_item_id:menuById[id]?.id,quantity}))
     };
-    if (payload.p_items.some(x => !x.menu_item_id)) { status.textContent = 'Cart-এর একটি খাবার আর পাওয়া যাচ্ছে না। পেজ Refresh করুন।'; return; }
-    const submit = event.submitter;
-    if (submit) { submit.disabled = true; submit.textContent = 'অর্ডার পাঠানো হচ্ছে...'; }
+    if (payload.p_items.some(x => !x.menu_item_id)) { status.textContent = 'Cart-এর একটি খাবার আর পাওয়া যাচ্ছে না। পেজ Refresh করুন।'; releaseSubmit(); return; }
+    if (submit) submit.textContent = 'অর্ডার পাঠানো হচ্ছে...';
     let result;
     try {
       result = await db.rpc('place_website_order',payload);
@@ -917,7 +922,7 @@ footer{background:#35101a}
       status.textContent = 'সংযোগ সমস্যার কারণে অর্ডার পাঠানো যায়নি। আবার চেষ্টা করুন।';
       return;
     } finally {
-      if (submit) { submit.disabled = false; submit.textContent = 'অর্ডার পাঠান'; }
+      releaseSubmit();
     }
     const {data,error} = result;
     if (error) { status.textContent = 'অর্ডার পাঠানো যায়নি: ' + error.message; return; }
