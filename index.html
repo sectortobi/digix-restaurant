@@ -902,7 +902,7 @@ footer{background:#35101a}
       const chosenTable = tableInput.value.trim();
       if (!chosenTable || !availableTableNumbers.has(chosenTable)) {
         status.textContent = 'এই টেবিলটি এখন খালি নেই বা বন্ধ। অন্য টেবিল নির্বাচন করুন।';
-        return;
+        releaseSubmit(); return;
       }
     }
     const payload = {
