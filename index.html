@@ -302,6 +302,7 @@ footer {
 .cart-list li {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee9dd;}
 .qty-controls {display:flex;align-items:center;gap:9px;}
 .qty-controls button {width:28px;height:28px;border:1px solid #d8d2c4;background:#faf8f1;border-radius:5px;cursor:pointer;}
+.qty-controls button:disabled{opacity:.45;cursor:not-allowed;background:#eee9df;}
 .order-form {display:grid;gap:12px;margin-top:18px;}
 .order-form input,.order-form textarea {width:100%;padding:12px;border:1px solid #ddd7ca;border-radius:6px;font:15px 'Hind Siliguri',sans-serif;}
 .order-form textarea {min-height:85px;resize:vertical;}
@@ -738,7 +739,10 @@ footer{background:#35101a}
       minus.addEventListener('click', () => changeQty(id,-1));
       const number = document.createElement('span'); number.textContent = qty;
       const plus = document.createElement('button');
-      plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label','Add one ' + item.name);
+      plus.type = 'button'; plus.textContent = '+';
+      plus.disabled = qty >= 20;
+      plus.title = qty >= 20 ? 'সর্বোচ্চ ২০টি' : 'আরও একটি যোগ করুন';
+      plus.setAttribute('aria-label','Add one ' + item.name);
       plus.addEventListener('click', () => changeQty(id,1));
       controls.append(minus,number,plus);
       const amount = document.createElement('strong');
