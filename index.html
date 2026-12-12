@@ -936,7 +936,7 @@ footer{background:#35101a}
     const content = document.getElementById('receipt-content');
     content.replaceChildren();
     const meta = document.createElement('div'); meta.className='receipt-meta';
-    [[ 'Order No.',String(data.order_number)],['Date',receiptDate],['Customer',receiptCustomer],['Phone',receiptPhone || '—'],['Order Type',receiptType],['Table',receiptType==='Dine-in'?receiptTable:'—']].forEach(([k,v])=>{const cell=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';cell.append(strong,document.createTextNode(v));meta.append(cell);});
+    [[ 'Order No.',String(data.order_number)],['Date',receiptDate],['Customer',receiptCustomer],['Phone',receiptPhone || '—'],['Order Type',receiptType],['Table',receiptType==='Dine-in'?receiptTable:'—'],['Payment','Restaurant counter · Unpaid']].forEach(([k,v])=>{const cell=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';cell.append(strong,document.createTextNode(v));meta.append(cell);});
     const table=document.createElement('table');table.className='receipt-items';
     const thead=document.createElement('thead');const hr=document.createElement('tr');
     ['Item','Qty','Price','Amount'].forEach(label=>{const th=document.createElement('th');th.textContent=label;hr.append(th);});thead.append(hr);table.append(thead);
@@ -944,7 +944,7 @@ footer{background:#35101a}
     receiptItems.forEach(item=>{const tr=document.createElement('tr');[item.name,String(item.quantity),'৳'+item.price.toLocaleString('en-BD'),'৳'+(item.price*item.quantity).toLocaleString('en-BD')].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});tbody.append(tr);});
     table.append(tbody);
     const total=document.createElement('p');total.className='receipt-total';total.textContent='Total: ৳'+receiptTotal.toLocaleString('en-BD');
-    const thanks=document.createElement('p');thanks.style.cssText='text-align:center;font-size:12px;margin-top:16px';thanks.textContent='ধন্যবাদ। আপনার অর্ডারটি রেস্টুরেন্ট কর্তৃপক্ষ নিশ্চিত করবে।';
+    const thanks=document.createElement('p');thanks.style.cssText='text-align:center;font-size:12px;margin-top:16px';thanks.textContent='ধন্যবাদ। রেস্টুরেন্ট কর্তৃপক্ষ অর্ডার নিশ্চিত করবে। Payment রেস্টুরেন্ট কাউন্টারে করবেন।';
     content.append(meta,table,total,thanks);
     document.getElementById('customer-receipt').style.display='block';
     document.getElementById('customer-receipt').scrollIntoView({behavior:'smooth',block:'start'});
