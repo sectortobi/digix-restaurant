@@ -759,8 +759,9 @@ footer{background:#35101a}
   }
   function changeQty(id, delta) {
     const cart = readCart();
-    cart[id] = (cart[id] || 0) + delta;
-    if (cart[id] <= 0) delete cart[id];
+    const next = (cart[id] || 0) + delta;
+    if (next > 20) { status.textContent = 'একটি খাবার সর্বোচ্চ ২০টি অর্ডার করা যাবে।'; return; }
+    if (next <= 0) delete cart[id]; else cart[id] = next;
     writeCart(cart); drawCart();
   }
   function addButton(name, id) {
@@ -881,6 +882,7 @@ footer{background:#35101a}
     }
     const cart = readCart();
     if (!Object.keys(cart).length) { status.textContent = 'আগে Menu থেকে খাবার যোগ করুন।'; return; }
+    if (Object.values(cart).some(qty => !Number.isInteger(qty) || qty < 1 || qty > 20)) { status.textContent = 'প্রতিটি খাবারের পরিমাণ ১ থেকে ২০-এর মধ্যে রাখুন।'; return; }
     const selectedType = validQrTable ? 'Dine-in' : document.getElementById('order-type').value;
     if (validQrTable) { orderTypeInput.value = 'Dine-in'; tableInput.value = qrTable; }
     const type = selectedType === 'Dine-in' ? 'dine_in' : 'takeaway';
